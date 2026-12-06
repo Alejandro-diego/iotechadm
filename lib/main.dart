@@ -29,8 +29,9 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'IotechADM',
       theme: ThemeData(
+        useMaterial3: true,
        
-        colorScheme: .fromSeed(seedColor: Colors.blueAccent),
+        colorScheme: .fromSeed(seedColor: Colors.blueAccent,brightness: Brightness.dark),
       ),
       home: const MainPage(),
     );
