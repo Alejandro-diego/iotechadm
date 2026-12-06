@@ -17,23 +17,40 @@ class CargarProduto extends StatefulWidget {
 }
 
 class _CargarProdutoState extends State<CargarProduto> {
+
+  String category = 'Modulos';
+
+  static const menucategory = <String>['Modulos', 'Hi-Fi Son', 'Keypads', 'Assessorios', 'Cabos', 'Outros'];
+  final List<DropdownMenuItem<String>> dropDowncategory = menucategory
+      .map((String value) => DropdownMenuItem<String>(
+            value: value,
+            child: Text(value),
+          ))
+      .toList();
+
+
+
+
+
+  TextEditingController marca = TextEditingController();
   TextEditingController produto = TextEditingController();
   TextEditingController stock = TextEditingController();
   TextEditingController precio = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   TextEditingController descripcion = TextEditingController();
   TextEditingController mainUrl = TextEditingController();
-  TextEditingController barCode = TextEditingController();
+  TextEditingController code = TextEditingController();
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
   @override
   void dispose() {
+    marca.dispose();  
     produto.dispose();
     stock.dispose();
     precio.dispose();
     descripcion.dispose();
     mainUrl.dispose();
-    barCode.dispose();
+    code.dispose();
 
     super.dispose();
   }
@@ -44,27 +61,49 @@ class _CargarProdutoState extends State<CargarProduto> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Add Produto"),
+        title: const Text("Add Produtos"),
       ),
       body: Padding(
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(40),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
+
+
+
               const Spacer(),
-              TextFormField(
+
+
+
+              Row(children: [
+
+                const Text("Categoria: ", style: TextStyle(fontSize: 18),),
+                dropDowncategory.isNotEmpty
+                    ? DropdownButton<String>(
+                        value: category,
+                        items: dropDowncategory,
+                        onChanged: (String? newValue) {
+                          setState(() {
+                            category = newValue!;
+                          });
+                        },
+                      )
+                    : const SizedBox.shrink(),
+              ],),
+              const Spacer(),
+               TextFormField(
                 keyboardType: TextInputType.name,
-                controller: descripcion,
-                cursorColor:  Colors.blue,
+                controller: marca,
+                cursorColor: Colors.blue,
                 // style: const TextStyle(fontSize: 20),
                 decoration: const InputDecoration(
-                  labelText: 'Descrição',
+                  labelText: 'Marca',
                   labelStyle: TextStyle(color: Colors.black),
                   prefixIcon: Padding(
                     padding: EdgeInsetsDirectional.only(start: 2),
                     child: Icon(
-                      Icons.article_outlined,
+                      Icons.assignment,
                       size: 35,
                       color: Colors.grey,
                     ),
@@ -75,7 +114,7 @@ class _CargarProdutoState extends State<CargarProduto> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Descrição';
+                    return 'Marca';
                   }
                   return null;
                 },
@@ -109,13 +148,44 @@ class _CargarProdutoState extends State<CargarProduto> {
                 },
               ),
               const Spacer(),
+
+
+              TextFormField(
+                keyboardType: TextInputType.name,
+                controller: descripcion,
+                cursorColor:  Colors.blue,
+                // style: const TextStyle(fontSize: 20),
+                decoration: const InputDecoration(
+                  labelText: 'Descrição',
+                  labelStyle: TextStyle(color: Colors.black),
+                  prefixIcon: Padding(
+                    padding: EdgeInsetsDirectional.only(start: 2),
+                    child: Icon(
+                      Icons.article_outlined,
+                      size: 35,
+                      color: Colors.grey,
+                    ),
+                  ),
+                  focusedBorder: UnderlineInputBorder(
+                    borderSide: BorderSide(width: 2, color: Colors.blue),
+                  ),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Descrição';
+                  }
+                  return null;
+                },
+              ),
+              const Spacer(),
+              
               TextFormField(
                 keyboardType: TextInputType.number,
-                controller: barCode,
+                controller: code,
                 cursorColor: Colors.blue,
                 // style: const TextStyle(fontSize: 20),
                 decoration: const InputDecoration(
-                  labelText: 'BarCode',
+                  labelText: 'Code',
                   labelStyle: TextStyle(color: Colors.black),
                   prefixIcon: Padding(
                     padding: EdgeInsetsDirectional.only(start: 2),
@@ -132,7 +202,7 @@ class _CargarProdutoState extends State<CargarProduto> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'BarCode';
+                    return 'Code';
                   }
                   return null;
                 },
@@ -143,7 +213,7 @@ class _CargarProdutoState extends State<CargarProduto> {
                 controller: mainUrl,
                 cursorColor: Colors.blue,
                 decoration: const InputDecoration(
-                  labelText: 'URL Principal',
+                  labelText: 'URL Imagem',
                   labelStyle: TextStyle(color: Colors.black),
                   prefixIcon: Padding(
                     padding: EdgeInsetsDirectional.only(start: 2),
@@ -159,7 +229,7 @@ class _CargarProdutoState extends State<CargarProduto> {
                 ),
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return 'Referencia';
+                    return 'URL Imagem';
                   }
                   return null;
                 },
@@ -230,9 +300,10 @@ class _CargarProdutoState extends State<CargarProduto> {
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       _db.collection('Products').doc().set({
+                        'category': category.toLowerCase(),
                         'description': descripcion.text,
                         'nameProduct': produto.text,
-                        'barCode': barCode.text,
+                        'code': code.text,
                         'mainUrl': mainUrl.text,
                         'stock': int.parse(stock.text),
                         'price': precio.text,
@@ -242,7 +313,7 @@ class _CargarProdutoState extends State<CargarProduto> {
                     if (int.parse(stock.text) >= 1) {
                       _db
                           .collection('producFaltante')
-                          .doc(barCode.text)
+                          .doc(code.text)
                           .delete();
                     }
                   },
