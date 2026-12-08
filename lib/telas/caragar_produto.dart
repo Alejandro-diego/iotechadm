@@ -20,7 +20,7 @@ class _CargarProdutoState extends State<CargarProduto> {
 
   String category = 'Modulos';
 
-  static const menucategory = <String>['Modulos', 'Hi-Fi Son', 'Keypads', 'Assessorios', 'Cabos', 'Outros'];
+  static const menucategory = <String>['Modulos', 'Hi-Fi Son',"Network" ,'Keypads', 'Assessorios', 'Cabos', 'Outros'];
   final List<DropdownMenuItem<String>> dropDowncategory = menucategory
       .map((String value) => DropdownMenuItem<String>(
             value: value,
@@ -309,9 +309,9 @@ class _CargarProdutoState extends State<CargarProduto> {
                             'category': category.toLowerCase(),
                             'description': descripcion.text,
                             'nameProduct': produto.text,
-                            'code': code.text,
+                            'barCode': code.text,
                             'mainUrl': mainUrl.text,
-                            'stock': int.parse(stock.text),
+                            'stock': stock.text,
                             'price': precio.text,
                           });
                           Navigator.of(context).pop();

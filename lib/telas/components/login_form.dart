@@ -43,10 +43,10 @@ class _LoginFormState extends State<LoginForm> {
           TextFormField(
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
-            cursorColor: kPrimaryColor,
+            cursorColor: Color.fromARGB(255, 255, 255, 255),
             controller: email,
             decoration: const InputDecoration(
-              hintText: "E-mail",
+              labelText: "E-mail",
               prefixIcon: Padding(
                 padding: EdgeInsets.all(defaultPadding),
                 child: Icon(Icons.person),
@@ -65,9 +65,9 @@ class _LoginFormState extends State<LoginForm> {
               controller: senha,
               textInputAction: TextInputAction.done,
               obscureText: true,
-              cursorColor: kPrimaryColor,
+              cursorColor: Color.fromARGB(255, 255, 255, 255),
               decoration: const InputDecoration(
-                hintText: "Senha",
+                labelText: "Senha",
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(defaultPadding),
                   child: Icon(Icons.lock),
@@ -95,18 +95,7 @@ class _LoginFormState extends State<LoginForm> {
             ),
           ),
           const SizedBox(height: defaultPadding),
-          AlreadyHaveAnAccountCheck(
-            press: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) {
-                    return const SignUpScreen();
-                  },
-                ),
-              );
-            },
-          ),
+        
         ],
       ),
     );
@@ -137,8 +126,9 @@ class _LoginFormState extends State<LoginForm> {
       } else if (e.code == 'too-many-requests') {
         error = "Sua conta foi bloqueda temporariaramente";
       }
+      if (!mounted) return;
 
-      ScaffoldMessenger.of( context).showSnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: Colors.black,
           content: Text(

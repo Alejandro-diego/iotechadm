@@ -1,20 +1,19 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:iotechadm/telas/components/detail_product.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListProduct extends StatefulWidget {
-  const ListProduct({
-    super.key,
-  });
+  const ListProduct({super.key});
 
   @override
   State<ListProduct> createState() => _ListProductState();
 }
 
 class _ListProductState extends State<ListProduct> {
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  final FirebaseFirestore db = FirebaseFirestore.instance;
 
   late bool find = false;
+
   final _searchController = TextEditingController();
 
   @override
@@ -30,14 +29,15 @@ class _ListProductState extends State<ListProduct> {
           onChanged: (value) => setState(() {}),
         ),
       ),
-     
+
       body: StreamBuilder<QuerySnapshot>(
         stream: FirebaseFirestore.instance
             .collection('Products')
             // .where('produc' ,arrayContainsAny: ['CERA'])
-            .orderBy('description', descending: find)
-            .startAt([_searchController.text.toUpperCase()]).endAt(
-                ['${_searchController.text.toUpperCase()}\uf8ff']).snapshots(),
+            .orderBy('nameProduct', descending: find)
+            .startAt([_searchController.text.toUpperCase()])
+            .endAt(['${_searchController.text.toUpperCase()}\uf8ff'])
+            .snapshots(),
         builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
           if (snapshot.hasError) {
             return const Text('Something went wrong');
@@ -49,6 +49,8 @@ class _ListProductState extends State<ListProduct> {
 
           return ListView(
             children: snapshot.data!.docs.map((DocumentSnapshot document) {
+              String docId = document.id;
+              // Imprime o ID do documento no console
               Map<String, dynamic> data =
                   document.data()! as Map<String, dynamic>;
 
@@ -57,25 +59,40 @@ class _ListProductState extends State<ListProduct> {
                 child: Card(
                   child: ListTile(
                     isThreeLine: true,
-                    title: Text(data['description']),
+                    title: Text(data['nameProduct']),
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Produto n° :${data['nameProduct']}'),
-                        Text('BarCode n° :${data['barCode']}'),
-                        Text('Estoque    :${data['stock']}'),
+                        Text('Code n° :${data['barCode']}'),
+                        Text('Document ID: $docId'),
+                        Row(
+                          children: [
+                            Text('Estoque    :${data['stock']}'),
+                            const Spacer(),
+
+                            IconButton(
+                              icon: Icon(Icons.edit, color: Colors.blue),
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => DetailPage(
+                                      documentId: docId,
+                                      nameProduct: data['nameProduct'],
+                                      price: data['price'],
+                                      mainUrl: data['mainUrl'],
+                                      code: data['barCode'] ?? 's/c',
+                                      stock: data['stock'].toString(),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
                       ],
                     ),
                     trailing: Text('R\$: ${data['price']}'),
-                    onLongPress: () {
-                     
-                      
-                      _db
-                          .collection('Products')
-                          .doc(data['nameProduct'].toString())
-                          .delete();
-                      debugPrint(data['nameProduct'].toString());
-                    },
                   ),
                 ),
               );
@@ -85,8 +102,4 @@ class _ListProductState extends State<ListProduct> {
       ),
     );
   }
-  
-
-
-
 }

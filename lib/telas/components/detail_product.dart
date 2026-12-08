@@ -1,0 +1,153 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+
+class DetailPage extends StatefulWidget {
+  const DetailPage({
+    super.key,
+    required this.documentId,
+    required this.nameProduct,
+    required this.price,
+    required this.mainUrl,
+    required this.code,
+    required this.stock,
+  });
+
+  final String documentId;
+  final String nameProduct;
+  final String price;
+  final String mainUrl;
+  final String code;
+  final String stock;
+  @override
+  State<DetailPage> createState() => _DetailPageState();
+}
+
+class _DetailPageState extends State<DetailPage> {
+  TextEditingController marca = TextEditingController();
+
+  TextEditingController produto = TextEditingController();
+  TextEditingController stock = TextEditingController();
+  TextEditingController price = TextEditingController();
+
+  TextEditingController descripcion = TextEditingController();
+  TextEditingController mainUrl = TextEditingController();
+  TextEditingController code = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  final FirebaseFirestore db = FirebaseFirestore.instance;
+
+  @override
+  void dispose() {
+    marca.dispose();
+    produto.dispose();
+    stock.dispose();
+    price.dispose();
+    descripcion.dispose();
+    mainUrl.dispose();
+    code.dispose();
+    super.dispose();
+  }
+
+  @override
+  void initState() {
+    if (widget.documentId.isNotEmpty) {
+      produto.text = widget.nameProduct;
+      price.text = widget.price;
+      mainUrl.text = widget.mainUrl;
+      code.text = widget.code;
+      stock.text = widget.stock;
+    }
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Detalhes do Produto')),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8.0),
+                height: 300.0,
+                width: 300,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey),
+                  borderRadius: BorderRadius.circular(8.0),
+                ),
+                child: Image.network(
+                  widget.mainUrl,
+                  webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+                  headers: null,
+
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const Spacer(),
+              TextFormField(
+                controller: produto,
+                decoration: const InputDecoration(labelText: 'Nome do Produto'),
+              ),
+              const Spacer(),
+              TextFormField(
+                controller: code,
+                decoration: const InputDecoration(
+                  labelText: 'Código do Produto',
+                ),
+              ),
+              const Spacer(),
+              TextFormField(
+                controller: mainUrl,
+                decoration: const InputDecoration(labelText: 'Url da Imagem'),
+              ),
+              const Spacer(),
+                TextFormField(
+                controller: price,
+                decoration: const InputDecoration(labelText: 'Preco'),
+              ),
+              const Spacer(),
+              TextFormField(
+                controller: stock,
+                decoration: const InputDecoration(labelText: 'Estoque'),
+              ),
+              const Spacer(),
+
+              ElevatedButton(
+                onPressed: () async {
+                  if (formKey.currentState!.validate()) {
+                    try {
+                      await db
+                          .collection('Products')
+                          .doc(widget.documentId)
+                          .update({
+                            'nameProduct': produto.text,
+                            'price': price.text,
+                            'mainUrl': mainUrl.text,
+                            'barCode': code.text,
+                            'stock': stock.text,
+                          });
+                      if (kDebugMode) {
+                        print('Documento atualizado com sucesso!');
+                      }
+                    } catch (e) {
+                      if (kDebugMode) {
+                        print('Erro ao atualizar o documento: $e');
+                      }
+                    }
+                    // ignore: use_build_context_synchronously
+                    Navigator.of(context).pop();
+                  }
+                },
+                child: const Text('Atualizar'),
+              ),
+            ],
+          ),
+        ),
+      ), // Exemplo de uso do ID do documento
+    );
+  }
+}
