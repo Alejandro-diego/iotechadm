@@ -65,7 +65,8 @@ class _CargarProdutoState extends State<CargarProduto> {
       ),
       body: 
          Padding(
-          padding: const EdgeInsets.all(40),
+          padding:  EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width * 0.2),
+        
         
             child: Form(
               key: _formKey,
@@ -297,9 +298,9 @@ class _CargarProdutoState extends State<CargarProduto> {
                       return null;
                     },
                   ),
-
-
-
+            
+            
+            
                   //////////////////////////////////////////////////////////////////////////////////////////////
                   const Spacer(),
                   ElevatedButton(

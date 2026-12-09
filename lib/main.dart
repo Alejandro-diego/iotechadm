@@ -30,6 +30,7 @@ class MyApp extends StatelessWidget {
       title: 'IotechADM',
       theme: ThemeData(
         useMaterial3: true,
+        scaffoldBackgroundColor: const Color.fromARGB(255, 17, 37, 68),
        
         colorScheme: .fromSeed(seedColor: Colors.blueAccent,brightness: Brightness.dark),
       ),

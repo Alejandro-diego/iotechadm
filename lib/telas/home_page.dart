@@ -21,53 +21,56 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: const Text('IotechADM'),
       ),
-      body: Center(
-        child: Column(
-          children: [
-            const Spacer(),
-            ElevatedButton(
-              child: const Text('Orcamentos'),
-              onPressed: () {
-              /*  Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => const VentasPage(),
-                  ),
-                );*/
-              },
-            ),
-            const Spacer(),
-           
-            ElevatedButton(
-              child: const Text('Carregar Produto'),
-              onPressed: () {
-                Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => const CargarProduto(),
-                  ),
-                );
-              },
-            ),
-       
-           const Spacer(),
-            ElevatedButton(
-              child: const Text('Lista de Produtos'),
-              onPressed: () {
-               Navigator.of(context).push(
-                  MaterialPageRoute(
-                    builder: (context) => const ListProduct(),
-                  ),
-                );
-              },
-            ),
-            const Spacer(),
-            ElevatedButton(
-              child: const Text('SingOut'),
-              onPressed: () {
-                FirebaseAuth.instance.signOut();
-              },
-            ),
-            const Spacer(),
-          ],
+      body: Container(
+        color: const Color.fromARGB(255, 17, 37, 68),
+        child: Center(
+          child: Column(
+            children: [
+              const Spacer(),
+              ElevatedButton(
+                child: const Text('Orcamentos'),
+                onPressed: () {
+                /*  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const VentasPage(),
+                    ),
+                  );*/
+                },
+              ),
+              const Spacer(),
+             
+              ElevatedButton(
+                child: const Text('Carregar Produto'),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const CargarProduto(),
+                    ),
+                  );
+                },
+              ),
+         
+             const Spacer(),
+              ElevatedButton(
+                child: const Text('Lista de Produtos'),
+                onPressed: () {
+                 Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const ListProduct(),
+                    ),
+                  );
+                },
+              ),
+              const Spacer(),
+              ElevatedButton(
+                child: const Text('SingOut'),
+                onPressed: () {
+                  FirebaseAuth.instance.signOut();
+                },
+              ),
+              const Spacer(),
+            ],
+          ),
         ),
       ),
     );
