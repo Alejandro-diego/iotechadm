@@ -1,8 +1,13 @@
 
 
+import 'dart:math';
+
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:iotechadm/telas/caragar_cliente.dart';
 import 'package:iotechadm/telas/caragar_produto.dart';
 import 'package:iotechadm/telas/list_produc.dart';
+import 'package:iotechadm/telas/lista_clientes.dart';
+import 'package:iotechadm/telas/ordem_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatefulWidget {
@@ -13,6 +18,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
+  late Random random = Random();
  
 
   @override
@@ -30,11 +37,30 @@ class _HomePageState extends State<HomePage> {
               ElevatedButton(
                 child: const Text('Orcamentos'),
                 onPressed: () {
-                /*  Navigator.of(context).push(
+                String generatedNumber = '';
+                        for (int i = 0; i < 9; i++) {
+                          generatedNumber +=
+                              ((random.nextInt(9) + 1).toString());
+                        }
+
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => OrdemPage(
+                              numeroOrdem: generatedNumber,
+                            ),
+                          ),
+                        );
+                },
+              ),
+               const Spacer(),
+              ElevatedButton(
+                child: const Text('Carregar Cliente'),
+                onPressed: () {
+                 Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (context) => const VentasPage(),
+                      builder: (context) => const CargarCliente(),
                     ),
-                  );*/
+                  );
                 },
               ),
               const Spacer(),
@@ -57,6 +83,17 @@ class _HomePageState extends State<HomePage> {
                  Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (context) => const ListProduct(),
+                    ),
+                  );
+                },
+              ),
+                const Spacer(),
+              ElevatedButton(
+                child: const Text('Lista de Clientes'),
+                onPressed: () {
+                 Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const ListClientes(),
                     ),
                   );
                 },

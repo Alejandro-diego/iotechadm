@@ -55,8 +55,9 @@ class _ListProductState extends State<ListProduct> {
                   document.data()! as Map<String, dynamic>;
 
               return Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding:  EdgeInsets.symmetric(horizontal: 40.0, vertical: 8.0),
                 child: Card(
+                  color: const Color.fromARGB(255, 35, 64, 107),
                   child: ListTile(
                     isThreeLine: true,
                     title: Text(data['nameProduct']),

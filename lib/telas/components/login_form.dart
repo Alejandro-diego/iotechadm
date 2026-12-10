@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:iotechadm/constants.dart';
-import 'package:iotechadm/telas/components/already_have_an_account_acheck.dart';
-import 'package:iotechadm/telas/signup_screen.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';

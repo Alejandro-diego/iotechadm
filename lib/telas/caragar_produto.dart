@@ -65,7 +65,7 @@ class _CargarProdutoState extends State<CargarProduto> {
       ),
       body: 
          Padding(
-          padding:  EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width * 0.2),
+          padding:  EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width * 0.15),
         
         
             child: Form(

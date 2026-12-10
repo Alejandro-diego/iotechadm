@@ -1,8 +1,13 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:iotechadm/models/data_client_provider.dart';
+import 'package:iotechadm/models/data_produto_provider.dart';
+import 'package:iotechadm/models/data_servicos_provider.dart';
+import 'package:iotechadm/models/total.dart';
 import 'package:iotechadm/telas/home_page.dart';
 import 'package:iotechadm/telas/login_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +22,19 @@ void main() async {
         measurementId: "G-P7PLG9CR3L"),
   );
   // await Firebase.initializeApp();
-  runApp(const MyApp());
+  runApp(MultiProvider(providers: [
+     ChangeNotifierProvider(create: (_) => DataClienteProvider()),
+        ChangeNotifierProvider(create: (_) => DataServicosProvider()),
+        ChangeNotifierProvider(create: (_) => DataProdutoProvider()),
+        ChangeNotifierProvider(create: (_) => TotalPrice()),
+
+
+  ] ,child: const MyApp(),));
+  
+    
+    
+    
+    
 }
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
