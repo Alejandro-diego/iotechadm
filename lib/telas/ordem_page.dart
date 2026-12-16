@@ -7,6 +7,7 @@ import 'package:iotechadm/models/data_servicos_provider.dart';
 import 'package:iotechadm/models/total.dart';
 import 'package:iotechadm/telas/list_produc.dart';
 import 'package:iotechadm/telas/lista_clientes.dart';
+import 'package:iotechadm/telas/lista_de_servicios2.dart';
 import 'package:iotechadm/telas/lista_de_servicos.dart';
 import 'package:iotechadm/utils.dart';
 import 'package:material_ui/material_ui.dart';
@@ -104,7 +105,7 @@ class _OrdemPageState extends State<OrdemPage> {
                 onPressed: () {
                   Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (context) => const ListaServicos(),
+                      builder: (context) => const ListaDeServicios2(paraVenda: true),
                     ),
                   );
                 },
@@ -117,7 +118,7 @@ class _OrdemPageState extends State<OrdemPage> {
             Container(
               margin: const EdgeInsets.all(8),
               width: double.infinity,
-              height: 150,
+              height: 200,
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.grey),
                 borderRadius: BorderRadius.circular(8),
@@ -134,6 +135,9 @@ class _OrdemPageState extends State<OrdemPage> {
                               ),
                               title: Text(
                                 data.servicoItem[index].nomeDoServico,
+                              ),
+                              subtitle: Text(
+                                'Quantidade : ${data.servicoItem[index].quantidade}',
                               ),
                               trailing: Text(
                                 'R\$ ${data.servicoItem[index].precoDoServico}',
@@ -164,7 +168,7 @@ class _OrdemPageState extends State<OrdemPage> {
                             onPressed: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (context) => const ListaServicos(),
+                                  builder: (context) => const ListaDeServicios2(paraVenda: true),
                                 ),
                               );
                             },
@@ -180,7 +184,7 @@ class _OrdemPageState extends State<OrdemPage> {
               child: ElevatedButton(
                 onPressed: () {
                   Navigator.of(context).push(
-                    MaterialPageRoute(builder: (context) => ListProduct()),
+                    MaterialPageRoute(builder: (context) => ListProduct(paraVenda: true,)),
                   );
                 },
                 child: const Text(
@@ -192,7 +196,7 @@ class _OrdemPageState extends State<OrdemPage> {
             Container(
               margin: const EdgeInsets.all(8),
               width: double.infinity,
-              height: 150,
+              height: 200,
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.grey),
                 borderRadius: BorderRadius.circular(8),
@@ -239,7 +243,7 @@ class _OrdemPageState extends State<OrdemPage> {
                             onPressed: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (context) => ListProduct(),
+                                  builder: (context) => ListProduct(paraVenda: true,),
                                 ),
                               );
                             },

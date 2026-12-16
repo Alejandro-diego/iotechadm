@@ -16,6 +16,7 @@ class ListaServicos extends StatefulWidget {
 
 class _ListaServicosState extends State<ListaServicos> {
   final TextEditingController _searchController = TextEditingController();
+  final TextEditingController _quantidadeController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -49,6 +50,7 @@ class _ListaServicosState extends State<ListaServicos> {
             children: snapshot.data!.docs.map((DocumentSnapshot document) {
               Map<String, dynamic> data =
                   document.data()! as Map<String, dynamic>;
+              
 
               return Card(
                 child: ListTile(
@@ -58,6 +60,16 @@ class _ListaServicosState extends State<ListaServicos> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('Codigo : ${data['codigoDoServico']}'),
+                      SizedBox(
+                        width: 100,
+                        child: TextField(
+                          controller: _quantidadeController,
+                          decoration: const InputDecoration(
+                            hintText: 'Quantidade',
+                          ),
+                        ),
+                      ),
+                    
                     ],
                   ),
                   trailing: Text('R\$${data['precoDoServico']}'),
@@ -69,6 +81,7 @@ class _ListaServicosState extends State<ListaServicos> {
                             nomeDoServico: data['nomeDoServico'],
                             precoDoServico: data['precoDoServico'],
                             codigoDoServico: data['codigoDoServico'],
+                            quantidade: 12
                           ),
                         );
 

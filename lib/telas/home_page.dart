@@ -7,6 +7,8 @@ import 'package:iotechadm/telas/caragar_cliente.dart';
 import 'package:iotechadm/telas/caragar_produto.dart';
 import 'package:iotechadm/telas/list_produc.dart';
 import 'package:iotechadm/telas/lista_clientes.dart';
+import 'package:iotechadm/telas/lista_de_servicios2.dart';
+//import 'package:iotechadm/telas/lista_de_servicos.dart';
 import 'package:iotechadm/telas/ordem_page.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -82,7 +84,18 @@ class _HomePageState extends State<HomePage> {
                 onPressed: () {
                  Navigator.of(context).push(
                     MaterialPageRoute(
-                      builder: (context) => const ListProduct(),
+                      builder: (context) => const ListProduct(paraVenda: false,),
+                    ),
+                  );
+                },
+              ),
+                  const Spacer(),
+              ElevatedButton(
+                child: const Text('Lista de Serviços'),
+                onPressed: () {
+                 Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => const ListaDeServicios2(paraVenda: false,),
                     ),
                   );
                 },

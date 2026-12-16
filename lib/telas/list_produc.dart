@@ -1,9 +1,13 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:iotechadm/telas/components/detail_product.dart';
+import 'package:iotechadm/telas/components/edit_product.dart';
+import 'package:iotechadm/telas/detalles_do_produto.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 class ListProduct extends StatefulWidget {
-  const ListProduct({super.key});
+  const ListProduct({super.key, required this.paraVenda});
+
+  final bool paraVenda;
 
   @override
   State<ListProduct> createState() => _ListProductState();
@@ -55,7 +59,7 @@ class _ListProductState extends State<ListProduct> {
                   document.data()! as Map<String, dynamic>;
 
               return Padding(
-                padding:  EdgeInsets.symmetric(horizontal: 40.0, vertical: 8.0),
+                padding: EdgeInsets.symmetric(horizontal: 40.0, vertical: 8.0),
                 child: Card(
                   color: const Color.fromARGB(255, 35, 64, 107),
                   child: ListTile(
@@ -77,7 +81,7 @@ class _ListProductState extends State<ListProduct> {
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) => DetailPage(
+                                    builder: (context) => EditPage(
                                       documentId: docId,
                                       nameProduct: data['nameProduct'],
                                       price: data['price'],
@@ -88,6 +92,83 @@ class _ListProductState extends State<ListProduct> {
                                   ),
                                 );
                               },
+                            ),
+                            IconButton(
+                              onPressed: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => DetailPage(
+                                      documentId: docId,
+                                      isNotShell: false,
+                                    ),
+                                  ),
+                                );
+                              },
+                              icon: Icon(Icons.info, color: Colors.white),
+                            ),
+                            IconButton(
+                              onPressed: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return AlertDialog(
+                                      title: const Text('Confirmar Exclusão'),
+                                      content: const Text(
+                                        'Tem certeza de que deseja excluir este produto?',
+                                      ),
+                                      actions: <Widget>[
+                                        TextButton(
+                                          child: const Text('Cancelar'),
+                                          onPressed: () {
+                                            Navigator.of(context).pop();
+                                          },
+                                        ),
+                                        TextButton(
+                                          child: const Text('Excluir'),
+                                          onPressed: () async {
+                                            // Excluir o documento do Firestore
+                                            await db
+                                                .collection('Products')
+                                                .doc(docId)
+                                                .delete()
+                                                .then((_) {
+                                                  if (context.mounted) {
+                                                    Navigator.of(context).pop();
+
+                                                    ScaffoldMessenger.of(
+                                                      context,
+                                                    ).showSnackBar(
+                                                      const SnackBar(
+                                                        content: Text(
+                                                          'Produto excluído com sucesso.',
+                                                        ),
+                                                      ),
+                                                    );
+                                                  }
+                                                })
+                                                .catchError((error) {
+                                                  if (context.mounted) {
+                                                    Navigator.of(context).pop();
+                                                    ScaffoldMessenger.of(
+                                                      context,
+                                                    ).showSnackBar(
+                                                      SnackBar(
+                                                        content: Text(
+                                                          'Erro ao excluir produto: $error',
+                                                        ),
+                                                      ),
+                                                    );
+                                                  }
+                                                });
+                                          },
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                              icon: Icon(Icons.delete, color: Colors.red),
                             ),
                           ],
                         ),
