@@ -237,7 +237,7 @@ class _OrdemPageState extends State<OrdemPage> {
                       : Center(
                           child: TextButton(
                             child: const Text(
-                              'add pecas',
+                              'add produtos',
                               style: TextStyle(color: Colors.white),
                             ),
                             onPressed: () {

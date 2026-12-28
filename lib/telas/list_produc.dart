@@ -69,7 +69,7 @@ class _ListProductState extends State<ListProduct> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('Code n° :${data['barCode']}'),
-                        Text('Document ID: $docId'),
+                       
                         Row(
                           children: [
                             Text('Estoque    :${data['stock']}'),
@@ -174,7 +174,12 @@ class _ListProductState extends State<ListProduct> {
                         ),
                       ],
                     ),
-                    trailing: Text('R\$: ${data['price']}'),
+                    trailing: Column(
+                      children: [
+                        Text('Preco'),
+                        Text('R\$: ${data['price']}'),
+                      ],
+                    ),
                   ),
                 ),
               );
