@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:iotechadm/models/data_produto.dart';
 import 'package:iotechadm/models/data_produto_provider.dart';
 import 'package:iotechadm/models/total.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:provider/provider.dart';
@@ -65,23 +66,9 @@ class _DetailPageState extends State<DetailPage> {
                       width:  MediaQuery.of(context).size.width * 0.6,
                       decoration: BoxDecoration(
                         border: Border.all(
-                            color: const Color.fromARGB(255, 49, 45, 45)),
-                        color: Colors.black,
+                            color: AppCores.borda),
+                        color: AppCores.cartao,
                         borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.shade800,
-                            offset: const Offset(6, 6),
-                            blurRadius: 15.0,
-                            spreadRadius: 1.0,
-                          ),
-                          const BoxShadow(
-                            color: Colors.black,
-                            offset: Offset(-6, -6),
-                            blurRadius: 15,
-                            spreadRadius: 1,
-                          ),
-                        ],
                       ),
                       child: Stack(
                         children: [
@@ -92,7 +79,7 @@ class _DetailPageState extends State<DetailPage> {
                               data["nameProduct"],
                               style: const TextStyle(
                                   fontWeight: FontWeight.w900,
-                                  color: Colors.amber),
+                                  color: AppCores.noCartao),
                             ),
                           ),
                           Positioned(
@@ -100,7 +87,7 @@ class _DetailPageState extends State<DetailPage> {
                             left: 10,
                             child: Text(
                               'Description  :  ${data["description"]}',
-                              style: const TextStyle(color: Colors.amber),
+                              style: const TextStyle(color: AppCores.noCartaoSuave),
                             ),
                           ),
                           Positioned(
@@ -109,11 +96,11 @@ class _DetailPageState extends State<DetailPage> {
                             child: stock != 0
                                 ? Text(
                                     'Quantidade disponivel :  $stock',
-                                    style: const TextStyle(color: Colors.amber),
+                                    style: const TextStyle(color: AppCores.noCartaoSuave),
                                   )
                                 : const Text(
                                     'Quantidade disponivel :  SIN STOCK',
-                                    style: TextStyle(color: Colors.red),
+                                    style: TextStyle(color: AppCores.perigoNoCartao),
                                   ),
                           ),
                         
@@ -133,11 +120,11 @@ class _DetailPageState extends State<DetailPage> {
                                               }
                                             : () {},
                                         icon:
-                                            const Icon(Icons.remove, fill: 1),
+                                            const Icon(Icons.remove, fill: 1, color: AppCores.noCartao),
                                       ),
                                       Text(
                                         'Quantidade :   $_quantidade',
-                                        style: const TextStyle(fontSize: 18),
+                                        style: const TextStyle(fontSize: 18, color: AppCores.noCartao),
                                       ),
                                       IconButton(
                                         onPressed: _quantidade < stock
@@ -147,7 +134,7 @@ class _DetailPageState extends State<DetailPage> {
                                                 });
                                               }
                                             : () {},
-                                        icon: const Icon(Icons.add, fill: 1),
+                                        icon: const Icon(Icons.add, fill: 1, color: AppCores.noCartao),
                                       ),
                                     ],
                                   ),
@@ -158,13 +145,16 @@ class _DetailPageState extends State<DetailPage> {
                             child: data["price"] != '0,0'
                                 ? Row(
                                     children: [
-                                      Text("Precio de venda : ${data["price"]}"),
+                                      Text(
+                                        "Precio de venda : ${data["price"]}",
+                                        style: const TextStyle(color: AppCores.noCartao),
+                                      ),
                                      
                                     ],
                                   )
                                 : const Text(
                                     "SEM Preço de venda ",
-                                    style: TextStyle(color: Colors.red),
+                                    style: TextStyle(color: AppCores.perigoNoCartao),
                                   ),
                           ),
                         ],

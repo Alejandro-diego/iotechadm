@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EditPage extends StatefulWidget {
@@ -78,7 +79,7 @@ class _EditPageState extends State<EditPage> {
                     height: 300.0,
                     width: 300,
                     decoration: BoxDecoration(
-                      border: Border.all(color: Colors.grey),
+                      border: Border.all(color: AppCores.borda),
                       borderRadius: BorderRadius.circular(8.0),
                     ),
                     child: Image.network(

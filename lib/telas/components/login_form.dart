@@ -42,7 +42,6 @@ class _LoginFormState extends State<LoginForm> {
           TextFormField(
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
-            cursorColor: Color.fromARGB(255, 255, 255, 255),
             controller: email,
             decoration: const InputDecoration(
               labelText: "E-mail",
@@ -64,7 +63,6 @@ class _LoginFormState extends State<LoginForm> {
               controller: senha,
               textInputAction: TextInputAction.done,
               obscureText: true,
-              cursorColor: Color.fromARGB(255, 255, 255, 255),
               decoration: const InputDecoration(
                 labelText: "Senha",
                 prefixIcon: Padding(

@@ -98,21 +98,15 @@ class _CargarProdutoState extends State<CargarProduto> {
                    TextFormField(
                     keyboardType: TextInputType.name,
                     controller: marca,
-                    cursorColor: Colors.blue,
                     // style: const TextStyle(fontSize: 20),
                     decoration: const InputDecoration(
                       labelText: 'Marca',
-                      labelStyle: TextStyle(color: Colors.white),
                       prefixIcon: Padding(
                         padding: EdgeInsetsDirectional.only(start: 2),
                         child: Icon(
                           Icons.assignment,
                           size: 35,
-                          color: Colors.grey,
                         ),
-                      ),
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(width: 2, color: Colors.blue),
                       ),
                     ),
                     validator: (value) {
@@ -126,21 +120,15 @@ class _CargarProdutoState extends State<CargarProduto> {
                   TextFormField(
                     keyboardType: TextInputType.name,
                     controller: produto,
-                    cursorColor: Colors.blue,
                     // style: const TextStyle(fontSize: 20),
                     decoration: const InputDecoration(
                       labelText: 'Produto',
-                      labelStyle: TextStyle(color: Colors.white),
                       prefixIcon: Padding(
                         padding: EdgeInsetsDirectional.only(start: 2),
                         child: Icon(
                           Icons.assignment,
                           size: 35,
-                          color: Colors.grey,
                         ),
-                      ),
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(width: 2, color: Colors.blue),
                       ),
                     ),
                     validator: (value) {
@@ -156,21 +144,15 @@ class _CargarProdutoState extends State<CargarProduto> {
                   TextFormField(
                     keyboardType: TextInputType.name,
                     controller: descripcion,
-                    cursorColor:  Colors.blue,
                     // style: const TextStyle(fontSize: 20),
                     decoration: const InputDecoration(
                       labelText: 'Descrição',
-                      labelStyle: TextStyle(color: Colors.white),
                       prefixIcon: Padding(
                         padding: EdgeInsetsDirectional.only(start: 2),
                         child: Icon(
                           Icons.article_outlined,
                           size: 35,
-                          color: Colors.grey,
                         ),
-                      ),
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(width: 2, color: Colors.blue),
                       ),
                     ),
                     validator: (value) {
@@ -185,23 +167,17 @@ class _CargarProdutoState extends State<CargarProduto> {
                   TextFormField(
                     keyboardType: TextInputType.number,
                     controller: code,
-                    cursorColor: Colors.blue,
                     // style: const TextStyle(fontSize: 20),
                     decoration: const InputDecoration(
                       labelText: 'Code',
-                      labelStyle: TextStyle(color: Colors.white),
                       prefixIcon: Padding(
                         padding: EdgeInsetsDirectional.only(start: 2),
                         child: Icon(
                           Icons.edgesensor_high_outlined,
                           size: 35,
-                          color: Colors.grey,
                         ),
                       ),
                     
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(width: 2, color: Colors.blue),
-                      ),
                     ),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
@@ -214,20 +190,14 @@ class _CargarProdutoState extends State<CargarProduto> {
                   TextFormField(
                     keyboardType: TextInputType.text,
                     controller: mainUrl,
-                    cursorColor: Colors.blue,
                     decoration: const InputDecoration(
                       labelText: 'URL Imagem',
-                      labelStyle: TextStyle(color: Colors.white),
                       prefixIcon: Padding(
                         padding: EdgeInsetsDirectional.only(start: 2),
                         child: Icon(
                           Icons.assignment_late_outlined,
                           size: 35,
-                          color: Colors.grey,
                         ),
-                      ),
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(width: 2, color: Colors.blue),
                       ),
                     ),
                     validator: (value) {
@@ -241,21 +211,15 @@ class _CargarProdutoState extends State<CargarProduto> {
                   TextFormField(
                     keyboardType: TextInputType.number,
                     controller: stock,
-                    cursorColor: Colors.blue,
                     // style: const TextStyle(fontSize: 20),
                     decoration: const InputDecoration(
                       labelText: 'Quantidade',
-                      labelStyle: TextStyle(color: Colors.white),
                       prefixIcon: Padding(
                         padding: EdgeInsetsDirectional.only(start: 2),
                         child: Icon(
                           Icons.fact_check_outlined,
                           size: 35,
-                          color: Colors.grey,
                         ),
-                      ),
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(width: 2, color: Colors.blue),
                       ),
                     ),
                     validator: (value) {
@@ -274,21 +238,15 @@ class _CargarProdutoState extends State<CargarProduto> {
                     ],
                     
                     controller: precio,
-                    cursorColor: Colors.blue,
                     // style: const TextStyle(fontSize: 20),
                     decoration: const InputDecoration(
                       labelText: 'Preco',
-                      labelStyle: TextStyle(color: Colors.white),
                       prefixIcon: Padding(
                         padding: EdgeInsetsDirectional.only(start: 2),
                         child: Icon(
                           Icons.attach_money_outlined,
                           size: 35,
-                          color: Colors.grey,
                         ),
-                      ),
-                      focusedBorder: UnderlineInputBorder(
-                        borderSide: BorderSide(width: 2, color: Colors.blue),
                       ),
                     ),
                     validator: (value) {

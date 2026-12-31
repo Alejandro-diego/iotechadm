@@ -1,6 +1,7 @@
 import 'package:iotechadm/constants.dart';
 
 import 'package:iotechadm/telas/components/signup_form.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SignUpScreen extends StatelessWidget {
@@ -10,7 +11,7 @@ class SignUpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        color: const Color.fromARGB(255, 17, 37, 68),
+        color: AppCores.fundo,
         child: Center(
           child: Column(
                

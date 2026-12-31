@@ -10,6 +10,7 @@ import 'package:iotechadm/telas/lista_clientes.dart';
 import 'package:iotechadm/telas/lista_de_servicios2.dart';
 import 'package:iotechadm/telas/lista_de_servicos.dart';
 import 'package:iotechadm/utils.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,13 +66,17 @@ class _OrdemPageState extends State<OrdemPage> {
                   height: 50,
                   width: 280,
                   decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey),
+                    border: Border.all(color: AppCores.borda),
+                    color: AppCores.cartao,
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Center(
                     child: Row(
                       children: [
-                        const Text('   Cliente : '),
+                        const Text(
+                          '   Cliente : ',
+                          style: TextStyle(color: AppCores.noCartao),
+                        ),
                         Text(
                           context
                                       .watch<DataClienteProvider>()
@@ -82,6 +87,7 @@ class _OrdemPageState extends State<OrdemPage> {
                                     .dataClientProvider!
                                     .nomeClient
                               : 'Consumidor Final ',
+                          style: const TextStyle(color: AppCores.noCartao),
                         ),
                       ],
                     ),
@@ -120,10 +126,13 @@ class _OrdemPageState extends State<OrdemPage> {
               width: double.infinity,
               height: 200,
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey),
+                border: Border.all(color: AppCores.borda),
+                color: AppCores.cartao,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Consumer<DataServicosProvider>(
+              child: Material(
+                type: MaterialType.transparency,
+                child: Consumer<DataServicosProvider>(
                 builder: (context, data, child) {
                   return data.servicoItem.isNotEmpty
                       ? ListView.builder(
@@ -161,9 +170,11 @@ class _OrdemPageState extends State<OrdemPage> {
                         )
                       : Center(
                           child: TextButton(
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppCores.noCartao,
+                            ),
                             child: const Text(
                               'add servico',
-                              style: TextStyle(color: Colors.white),
                             ),
                             onPressed: () {
                               Navigator.of(context).push(
@@ -175,6 +186,7 @@ class _OrdemPageState extends State<OrdemPage> {
                           ),
                         );
                 },
+              ),
               ),
             ),
 
@@ -198,10 +210,13 @@ class _OrdemPageState extends State<OrdemPage> {
               width: double.infinity,
               height: 200,
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey),
+                border: Border.all(color: AppCores.borda),
+                color: AppCores.cartao,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: Consumer<DataProdutoProvider>(
+              child: Material(
+                type: MaterialType.transparency,
+                child: Consumer<DataProdutoProvider>(
                 builder: (context, data, child) {
                   return data.produtosItem.isNotEmpty
                       ? ListView.builder(
@@ -236,9 +251,11 @@ class _OrdemPageState extends State<OrdemPage> {
                         )
                       : Center(
                           child: TextButton(
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppCores.noCartao,
+                            ),
                             child: const Text(
                               'add produtos',
-                              style: TextStyle(color: Colors.white),
                             ),
                             onPressed: () {
                               Navigator.of(context).push(
@@ -250,6 +267,7 @@ class _OrdemPageState extends State<OrdemPage> {
                           ),
                         );
                 },
+              ),
               ),
             ),
             Padding(
@@ -278,7 +296,10 @@ class _OrdemPageState extends State<OrdemPage> {
               padding: const EdgeInsets.all(10),
               child: Text(
                 'Total R\$: ${UtilBrasilFields.obterReal(context.watch<TotalPrice>().total - context.watch<TotalPrice>().desconto, moeda: false)}',
-                style: const TextStyle(fontSize: 30.0),
+                style: const TextStyle(
+                  fontSize: 30.0,
+                  color: AppCores.primaria,
+                ),
               ),
             ),
           ],

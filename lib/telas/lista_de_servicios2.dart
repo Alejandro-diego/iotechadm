@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:iotechadm/models/data_servicos.dart';
 import 'package:iotechadm/models/data_servicos_provider.dart';
 import 'package:iotechadm/models/total.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -28,10 +29,9 @@ class _ListaDeServicios2State extends State<ListaDeServicios2> {
       appBar: AppBar(
         title: TextField(
           controller: _searchController,
-          decoration: const InputDecoration(
-            hintText: 'Lista de Servicos',
-            suffixIcon: Icon(Icons.search),
-          ),
+          style: AppTheme.estiloBusca,
+          cursorColor: AppCores.primaria,
+          decoration: AppTheme.decoracaoBusca('Lista de Servicos'),
           onChanged: (value) => setState(() {}),
         ),
       ),
@@ -66,7 +66,6 @@ class _ListaDeServicios2State extends State<ListaDeServicios2> {
               _cantidades.add(1);
               final documentos = items[index];
               return Card(
-                color: const Color.fromARGB(255, 35, 64, 107),
                 margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                 child: ListTile(
                   isThreeLine: false,
@@ -92,7 +91,7 @@ class _ListaDeServicios2State extends State<ListaDeServicios2> {
                                         }
                                       });
                                     },
-                                    icon: Icon(Icons.remove),
+                                    icon: Icon(Icons.remove, color: AppCores.noCartao),
                                   ),
                                   Text('  ${_cantidades[index]}  '),
                                   IconButton(
@@ -101,7 +100,7 @@ class _ListaDeServicios2State extends State<ListaDeServicios2> {
                                         _cantidades[index]++;
                                       });
                                     },
-                                    icon: Icon(Icons.add),
+                                    icon: Icon(Icons.add, color: AppCores.noCartao),
                                   ),
                                   Spacer(),
                                   ElevatedButton(

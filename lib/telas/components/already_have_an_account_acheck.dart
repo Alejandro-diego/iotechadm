@@ -3,6 +3,7 @@
 
 
 
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AlreadyHaveAnAccountCheck extends StatelessWidget {
@@ -21,14 +22,14 @@ class AlreadyHaveAnAccountCheck extends StatelessWidget {
       children: <Widget>[
         Text(
           login ? "Não tem uma conta ? " : "Já tem uma conta ? ",
-          style: const TextStyle(color: Color.fromARGB(255, 14, 255, 255)),
+          style: const TextStyle(color: AppCores.primaria),
         ),
         GestureDetector(
           onTap: press as void Function()?,
           child: Text(
             login ? "Sign Up" : "Sign In",
             style: const TextStyle(
-              color: Color.fromARGB(255, 14, 255, 255),
+              color: AppCores.primaria,
               fontWeight: FontWeight.bold,
             ),
           ),

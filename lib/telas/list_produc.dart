@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:iotechadm/telas/components/edit_product.dart';
 import 'package:iotechadm/telas/detalles_do_produto.dart';
 
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListProduct extends StatefulWidget {
@@ -26,10 +27,9 @@ class _ListProductState extends State<ListProduct> {
       appBar: AppBar(
         title: TextField(
           controller: _searchController,
-          decoration: const InputDecoration(
-            hintText: 'Lista de Produto',
-            suffixIcon: Icon(Icons.search),
-          ),
+          style: AppTheme.estiloBusca,
+          cursorColor: AppCores.primaria,
+          decoration: AppTheme.decoracaoBusca('Lista de Produto'),
           onChanged: (value) => setState(() {}),
         ),
       ),
@@ -61,7 +61,6 @@ class _ListProductState extends State<ListProduct> {
               return Padding(
                 padding: EdgeInsets.symmetric(horizontal: 40.0, vertical: 8.0),
                 child: Card(
-                  color: const Color.fromARGB(255, 35, 64, 107),
                   child: ListTile(
                     isThreeLine: true,
                     title: Text(data['nameProduct']),
@@ -76,7 +75,7 @@ class _ListProductState extends State<ListProduct> {
                             const Spacer(),
 
                             IconButton(
-                              icon: Icon(Icons.edit, color: Colors.blue),
+                              icon: Icon(Icons.edit, color: AppCores.noCartao),
                               onPressed: () {
                                 Navigator.push(
                                   context,
@@ -105,7 +104,7 @@ class _ListProductState extends State<ListProduct> {
                                   ),
                                 );
                               },
-                              icon: Icon(Icons.info, color: Colors.white),
+                              icon: Icon(Icons.info, color: AppCores.noCartaoSuave),
                             ),
                             IconButton(
                               onPressed: () {
@@ -168,7 +167,7 @@ class _ListProductState extends State<ListProduct> {
                                   },
                                 );
                               },
-                              icon: Icon(Icons.delete, color: Colors.red),
+                              icon: Icon(Icons.delete, color: AppCores.perigoNoCartao),
                             ),
                           ],
                         ),

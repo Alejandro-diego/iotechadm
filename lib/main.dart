@@ -5,6 +5,7 @@ import 'package:iotechadm/models/data_servicos_provider.dart';
 import 'package:iotechadm/models/total.dart';
 import 'package:iotechadm/telas/home_page.dart';
 import 'package:iotechadm/telas/login_page.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
@@ -45,12 +46,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'IotechADM',
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color.fromARGB(255, 17, 37, 68),
-       
-        colorScheme: .fromSeed(seedColor: Colors.blueAccent,brightness: Brightness.dark),
-      ),
+      theme: AppTheme.escuro,
       home: const MainPage(),
     );
   }
