@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:iotechadm/theme.dart';
+import 'package:iotechadm/telas/components/campo_formulario.dart';
 import 'package:material_ui/material_ui.dart';
 
 class EditPage extends StatefulWidget {
@@ -61,114 +62,89 @@ class _EditPageState extends State<EditPage> {
     super.initState();
   }
 
+  Future<void> _atualizar() async {
+    if (formKey.currentState!.validate()) {
+      try {
+        await db
+            .collection('Products')
+            .doc(widget.documentId)
+            .update({
+              'nameProduct': produto.text,
+              'price': price.text,
+              'mainUrl': mainUrl.text,
+              'barCode': code.text,
+              'stock': stock.text,
+            });
+        if (kDebugMode) {
+          print('Documento atualizado com sucesso!');
+        }
+      } catch (e) {
+        if (kDebugMode) {
+          print('Erro ao atualizar o documento: $e');
+        }
+      }
+      // ignore: use_build_context_synchronously
+      Navigator.of(context).pop();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Editar Produto')),
-      body: SingleChildScrollView(
-        child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Form(
-              key: formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(8.0),
-                    height: 300.0,
-                    width: 300,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppCores.borda),
-                      borderRadius: BorderRadius.circular(8.0),
-                    ),
-                    child: Image.network(
-                      widget.mainUrl,
-                      webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-                      headers: null,
-          
-                      fit: BoxFit.contain,
-                    ),
-                  ),
-                 
-                Container(
-                  padding: const EdgeInsets.all(8.0),
-                  width: 500,
-                  child: Column(
-                    
-                    children:
-                    [
-                       TextFormField(
-                    controller: produto,
-                    decoration: const InputDecoration(labelText: 'Nome do Produto'),
-                  ),
-                 
-                  TextFormField(
-                    controller: code,
-                    decoration: const InputDecoration(
-                      labelText: 'Código do Produto',
-                    ),
-                  ),
-                
-                  TextFormField(
-                    controller: mainUrl,
-                    decoration: const InputDecoration(labelText: 'Url da Imagem'),
-                  ),
-                 
-                    TextFormField(
-                    controller: price,
-                    decoration: const InputDecoration(labelText: 'Preco'),
-                  ),
-                  
-                  TextFormField(
-                    controller: stock,
-                    decoration: const InputDecoration(labelText: 'Estoque'),
-                  ),
-                 
-          
-          
-                    ]
-          
-                  ),
-                  
-          
-          
-                ),
-          
-                  ElevatedButton(
-                    onPressed: () async {
-                      if (formKey.currentState!.validate()) {
-                        try {
-                          await db
-                              .collection('Products')
-                              .doc(widget.documentId)
-                              .update({
-                                'nameProduct': produto.text,
-                                'price': price.text,
-                                'mainUrl': mainUrl.text,
-                                'barCode': code.text,
-                                'stock': stock.text,
-                              });
-                          if (kDebugMode) {
-                            print('Documento atualizado com sucesso!');
-                          }
-                        } catch (e) {
-                          if (kDebugMode) {
-                            print('Erro ao atualizar o documento: $e');
-                          }
-                        }
-                        // ignore: use_build_context_synchronously
-                        Navigator.of(context).pop();
-                      }
-                    },
-                    child: const Text('Atualizar'),
-                  ),
-                ],
-              ),
+      body: FormularioPagina(
+        formKey: formKey,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8.0),
+            height: 300.0,
+            width: 300,
+            decoration: BoxDecoration(
+              border: Border.all(color: AppCores.borda),
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+            child: Image.network(
+              widget.mainUrl,
+              webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+              headers: null,
+              fit: BoxFit.contain,
             ),
           ),
-        ),
-      ), // Exemplo de uso do ID do documento
+          CampoFormulario(
+            controller: produto,
+            rotulo: 'Nome do Produto',
+            icone: Icons.assignment,
+            obrigatorio: false,
+          ),
+          CampoFormulario(
+            controller: code,
+            rotulo: 'Código do Produto',
+            icone: Icons.edgesensor_high_outlined,
+            obrigatorio: false,
+          ),
+          CampoFormulario(
+            controller: mainUrl,
+            rotulo: 'Url da Imagem',
+            icone: Icons.assignment_late_outlined,
+            obrigatorio: false,
+          ),
+          LinhaCampos(
+            CampoFormulario(
+              controller: price,
+              rotulo: 'Preco',
+              icone: Icons.attach_money_outlined,
+              obrigatorio: false,
+            ),
+            CampoFormulario(
+              controller: stock,
+              rotulo: 'Estoque',
+              icone: Icons.fact_check_outlined,
+              obrigatorio: false,
+            ),
+          ),
+          BotaoFormulario(texto: 'Atualizar', onPressed: _atualizar),
+        ],
+      ),
     );
   }
 }
