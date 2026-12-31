@@ -4,6 +4,7 @@
 import 'package:brasil_fields/brasil_fields.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/services.dart';
+import 'package:iotechadm/telas/components/campo_formulario.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CargarProduto extends StatefulWidget {
@@ -55,7 +56,26 @@ class _CargarProdutoState extends State<CargarProduto> {
     super.dispose();
   }
 
-  
+  void _salvar() {
+    if (_formKey.currentState!.validate()) {
+      _db.collection('Products').doc().set({
+        'category': category.toLowerCase(),
+        'description': descripcion.text,
+        'nameProduct': produto.text,
+        'barCode': code.text,
+        'mainUrl': mainUrl.text,
+        'stock': stock.text,
+        'price': precio.text,
+      });
+      Navigator.of(context).pop();
+    }
+    if (int.parse(stock.text) >= 1) {
+      _db
+          .collection('producFaltante')
+          .doc(code.text)
+          .delete();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,236 +83,67 @@ class _CargarProdutoState extends State<CargarProduto> {
       appBar: AppBar(
         title: const Text("Add Produtos"),
       ),
-      body: 
-         Padding(
-          padding:  EdgeInsets.symmetric(horizontal: MediaQuery.of(context).size.width * 0.15),
-        
-        
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                    
-                    
-                    
-                  const Spacer(),
-                    
-                    
-                    
-                  Row(children: [
-                    
-                    const Text("Categoria: ", style: TextStyle(fontSize: 18),),
-                    dropDowncategory.isNotEmpty
-                        ? DropdownButton<String>(
-                            value: category,
-                            items: dropDowncategory,
-                            onChanged: (String? newValue) {
-                              setState(() {
-                                category = newValue!;
-                              });
-                            },
-                          )
-                        : const SizedBox.shrink(),
-                  ],),
-                  const Spacer(),
-                   TextFormField(
-                    keyboardType: TextInputType.name,
-                    controller: marca,
-                    // style: const TextStyle(fontSize: 20),
-                    decoration: const InputDecoration(
-                      labelText: 'Marca',
-                      prefixIcon: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 2),
-                        child: Icon(
-                          Icons.assignment,
-                          size: 35,
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Marca';
-                      }
-                      return null;
-                    },
-                  ),
-                  const Spacer(),
-                  TextFormField(
-                    keyboardType: TextInputType.name,
-                    controller: produto,
-                    // style: const TextStyle(fontSize: 20),
-                    decoration: const InputDecoration(
-                      labelText: 'Produto',
-                      prefixIcon: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 2),
-                        child: Icon(
-                          Icons.assignment,
-                          size: 35,
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Produto';
-                      }
-                      return null;
-                    },
-                  ),
-                  const Spacer(),
-                    
-                    
-                  TextFormField(
-                    keyboardType: TextInputType.name,
-                    controller: descripcion,
-                    // style: const TextStyle(fontSize: 20),
-                    decoration: const InputDecoration(
-                      labelText: 'Descrição',
-                      prefixIcon: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 2),
-                        child: Icon(
-                          Icons.article_outlined,
-                          size: 35,
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Descrição';
-                      }
-                      return null;
-                    },
-                  ),
-                  const Spacer(),
-                  
-                  TextFormField(
-                    keyboardType: TextInputType.number,
-                    controller: code,
-                    // style: const TextStyle(fontSize: 20),
-                    decoration: const InputDecoration(
-                      labelText: 'Code',
-                      prefixIcon: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 2),
-                        child: Icon(
-                          Icons.edgesensor_high_outlined,
-                          size: 35,
-                        ),
-                      ),
-                    
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Code';
-                      }
-                      return null;
-                    },
-                  ),
-                  const Spacer(),
-                  TextFormField(
-                    keyboardType: TextInputType.text,
-                    controller: mainUrl,
-                    decoration: const InputDecoration(
-                      labelText: 'URL Imagem',
-                      prefixIcon: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 2),
-                        child: Icon(
-                          Icons.assignment_late_outlined,
-                          size: 35,
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'URL Imagem';
-                      }
-                      return null;
-                    },
-                  ),
-                  const Spacer(),
-                  TextFormField(
-                    keyboardType: TextInputType.number,
-                    controller: stock,
-                    // style: const TextStyle(fontSize: 20),
-                    decoration: const InputDecoration(
-                      labelText: 'Quantidade',
-                      prefixIcon: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 2),
-                        child: Icon(
-                          Icons.fact_check_outlined,
-                          size: 35,
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Quantidade';
-                      }
-                      return null;
-                    },
-                  ),
-                  const Spacer(),
-                  TextFormField(
-                    keyboardType: TextInputType.number,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                      CentavosInputFormatter()
-                    ],
-                    
-                    controller: precio,
-                    // style: const TextStyle(fontSize: 20),
-                    decoration: const InputDecoration(
-                      labelText: 'Preco',
-                      prefixIcon: Padding(
-                        padding: EdgeInsetsDirectional.only(start: 2),
-                        child: Icon(
-                          Icons.attach_money_outlined,
-                          size: 35,
-                        ),
-                      ),
-                    ),
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return 'Preco';
-                      }
-                      return null;
-                    },
-                  ),
-            
-            
-            
-                  //////////////////////////////////////////////////////////////////////////////////////////////
-                  const Spacer(),
-                  ElevatedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          _db.collection('Products').doc().set({
-                            'category': category.toLowerCase(),
-                            'description': descripcion.text,
-                            'nameProduct': produto.text,
-                            'barCode': code.text,
-                            'mainUrl': mainUrl.text,
-                            'stock': stock.text,
-                            'price': precio.text,
-                          });
-                          Navigator.of(context).pop();
-                        }
-                        if (int.parse(stock.text) >= 1) {
-                          _db
-                              .collection('producFaltante')
-                              .doc(code.text)
-                              .delete();
-                        }
-                      },
-                      child: const Text("Add"),
-                      ),
-                  const Spacer(),
-                ],
-              ),
+      body: FormularioPagina(
+        formKey: _formKey,
+        children: [
+          DropdownButtonFormField<String>(
+            initialValue: category,
+            isExpanded: true,
+            decoration: decoracaoCampo('Categoria', Icons.category_outlined),
+            items: dropDowncategory,
+            onChanged: (v) => setState(() => category = v!),
+          ),
+          CampoFormulario(
+            controller: marca,
+            rotulo: 'Marca',
+            icone: Icons.sell_outlined,
+            teclado: TextInputType.name,
+          ),
+          CampoFormulario(
+            controller: produto,
+            rotulo: 'Produto',
+            icone: Icons.assignment,
+            teclado: TextInputType.name,
+          ),
+          CampoFormulario(
+            controller: descripcion,
+            rotulo: 'Descrição',
+            icone: Icons.article_outlined,
+            teclado: TextInputType.name,
+          ),
+          CampoFormulario(
+            controller: code,
+            rotulo: 'Code',
+            icone: Icons.edgesensor_high_outlined,
+            teclado: TextInputType.number,
+          ),
+          CampoFormulario(
+            controller: mainUrl,
+            rotulo: 'URL Imagem',
+            icone: Icons.assignment_late_outlined,
+            teclado: TextInputType.text,
+          ),
+          LinhaCampos(
+            CampoFormulario(
+              controller: stock,
+              rotulo: 'Quantidade',
+              icone: Icons.fact_check_outlined,
+              teclado: TextInputType.number,
+            ),
+            CampoFormulario(
+              controller: precio,
+              rotulo: 'Preco',
+              icone: Icons.attach_money_outlined,
+              teclado: TextInputType.number,
+              formatadores: [
+                FilteringTextInputFormatter.digitsOnly,
+                CentavosInputFormatter(),
+              ],
             ),
           ),
-      
-      
+          BotaoFormulario(texto: "Add", onPressed: _salvar),
+        ],
+      ),
     );
   }
-
-  
 }
