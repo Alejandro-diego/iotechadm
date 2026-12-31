@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:provider/provider.dart';
@@ -23,10 +24,9 @@ class _ListaServicosState extends State<ListaServicos> {
       appBar: AppBar(
         title: TextField(
           controller: _searchController,
-          decoration: const InputDecoration(
-            hintText: 'Lista de Servicos',
-            suffixIcon: Icon(Icons.search),
-          ),
+          style: AppTheme.estiloBusca,
+          cursorColor: AppCores.primaria,
+          decoration: AppTheme.decoracaoBusca('Lista de Servicos'),
           onChanged: (value) => setState(() {}),
         ),
       ),

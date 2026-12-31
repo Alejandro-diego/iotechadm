@@ -70,21 +70,15 @@ class _CargarClienteState extends State<CargarCliente> {
                 TextFormField(
                   keyboardType: TextInputType.name,
                   controller: nomeCliente,
-                  cursorColor: Colors.red,
                   // style: const TextStyle(fontSize: 20),
                   decoration: const InputDecoration(
                     labelText: 'Nome De Cliente',
-                    labelStyle: TextStyle(color: Colors.white),
                     prefixIcon: Padding(
                       padding: EdgeInsetsDirectional.only(start: 2),
                       child: Icon(
                         Icons.person,
                         size: 35,
-                        color: Colors.grey,
                       ),
-                    ),
-                    focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(width: 2, color: Colors.red),
                     ),
                   ),
                   validator: (value) {
@@ -103,21 +97,15 @@ class _CargarClienteState extends State<CargarCliente> {
 
                   keyboardType: TextInputType.number,
                   controller: cpfCnpj,
-                  cursorColor: Colors.red,
                   // style: const TextStyle(fontSize: 20),
                   decoration: const InputDecoration(
                     labelText: 'CPF/CNPJ',
-                    labelStyle: TextStyle(color: Colors.white),
                     prefixIcon: Padding(
                       padding: EdgeInsetsDirectional.only(start: 2),
                       child: Icon(
                         Icons.credit_card,
                         size: 35,
-                        color: Colors.grey,
                       ),
-                    ),
-                    focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(width: 2, color: Colors.red),
                     ),
                   ),
                   validator: (value) {
@@ -134,21 +122,15 @@ class _CargarClienteState extends State<CargarCliente> {
                       child: TextFormField(
                         keyboardType: TextInputType.name,
                         controller: enderco,
-                        cursorColor: Colors.red,
                         // style: const TextStyle(fontSize: 20),
                         decoration: const InputDecoration(
                           labelText: 'Enderco',
-                          labelStyle: TextStyle(color: Colors.white),
                           prefixIcon: Padding(
                             padding: EdgeInsetsDirectional.only(start: 2),
                             child: Icon(
                               Icons.location_on,
                               size: 35,
-                              color: Colors.grey,
                             ),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(width: 2, color: Colors.red),
                           ),
                         ),
                         validator: (value) {
@@ -167,14 +149,9 @@ class _CargarClienteState extends State<CargarCliente> {
                       child: TextFormField(
                         keyboardType: TextInputType.number,
                         controller: numeroRua,
-                        cursorColor: Colors.red,
                         // style: const TextStyle(fontSize: 20),
                         decoration: const InputDecoration(
                           labelText: 'Numero',
-                          labelStyle: TextStyle(color: Colors.white),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(width: 2, color: Colors.red),
-                          ),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -193,20 +170,14 @@ class _CargarClienteState extends State<CargarCliente> {
                       child: TextFormField(
                         keyboardType: TextInputType.text,
                         controller: bairro,
-                        cursorColor: Colors.red,
                         decoration: const InputDecoration(
                           labelText: 'Bairro',
-                          labelStyle: TextStyle(color: Colors.white),
                           prefixIcon: Padding(
                             padding: EdgeInsetsDirectional.only(start: 2),
                             child: Icon(
                               Icons.location_city,
                               size: 35,
-                              color: Colors.grey,
                             ),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(width: 2, color: Colors.red),
                           ),
                         ),
                         validator: (value) {
@@ -225,15 +196,10 @@ class _CargarClienteState extends State<CargarCliente> {
                       child: TextFormField(
                         keyboardType: TextInputType.text,
                         controller: cidade,
-                        cursorColor: Colors.red,
                         decoration: const InputDecoration(
                           labelText: 'Cidade',
-                          labelStyle: TextStyle(color: Colors.white),
                           prefixIcon: Padding(
                             padding: EdgeInsetsDirectional.only(start: 2),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(width: 2, color: Colors.red),
                           ),
                         ),
                         validator: (value) {
@@ -258,21 +224,15 @@ class _CargarClienteState extends State<CargarCliente> {
 
                         keyboardType: TextInputType.number,
                         controller: cep,
-                        cursorColor: Colors.red,
                         // style: const TextStyle(fontSize: 20),
                         decoration: const InputDecoration(
                           labelText: 'CEP',
-                          labelStyle: TextStyle(color: Colors.white),
                           prefixIcon: Padding(
                             padding: EdgeInsetsDirectional.only(start: 2),
                             child: Icon(
                               Icons.fact_check_outlined,
                               size: 35,
-                              color: Colors.grey,
                             ),
-                          ),
-                          focusedBorder: UnderlineInputBorder(
-                            borderSide: BorderSide(width: 2, color: Colors.red),
                           ),
                         ),
                         validator: (value) {
@@ -304,21 +264,15 @@ class _CargarClienteState extends State<CargarCliente> {
                   ],
 
                   controller: telefone,
-                  cursorColor: Colors.red,
                   // style: const TextStyle(fontSize: 20),
                   decoration: const InputDecoration(
                     labelText: 'Telefone',
-                    labelStyle: TextStyle(color: Colors.white),
                     prefixIcon: Padding(
                       padding: EdgeInsetsDirectional.only(start: 2),
                       child: Icon(
                         Icons.phone,
                         size: 35,
-                        color: Colors.grey,
                       ),
-                    ),
-                    focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(width: 2, color: Colors.red),
                     ),
                   ),
                   validator: (value) {
@@ -332,21 +286,15 @@ class _CargarClienteState extends State<CargarCliente> {
                   keyboardType: TextInputType.emailAddress,
 
                   controller: email,
-                  cursorColor: Colors.red,
                   // style: const TextStyle(fontSize: 20),
                   decoration: const InputDecoration(
                     labelText: 'E-mail',
-                    labelStyle: TextStyle(color: Colors.white),
                     prefixIcon: Padding(
                       padding: EdgeInsetsDirectional.only(start: 2),
                       child: Icon(
                         Icons.mail,
                         size: 35,
-                        color: Colors.grey,
                       ),
-                    ),
-                    focusedBorder: UnderlineInputBorder(
-                      borderSide: BorderSide(width: 2, color: Colors.red),
                     ),
                   ),
                   validator: (value) {

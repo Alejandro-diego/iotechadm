@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:iotechadm/models/data_client.dart';
 import 'package:iotechadm/models/data_client_provider.dart';
+import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -25,10 +26,9 @@ class _ListClientesState extends State<ListClientes> {
       appBar: AppBar(
         title: TextField(
           controller: _searchController,
-          decoration: const InputDecoration(
-            hintText: 'Lista de Clientes',
-            suffixIcon: Icon(Icons.search),
-          ),
+          style: AppTheme.estiloBusca,
+          cursorColor: AppCores.primaria,
+          decoration: AppTheme.decoracaoBusca('Lista de Clientes'),
           onChanged: (value) => setState(() {}),
         ),
       ),
@@ -56,7 +56,6 @@ class _ListClientesState extends State<ListClientes> {
               return Padding(
                 padding:  EdgeInsets.symmetric(horizontal: 40.0, vertical: 8.0),
                 child: Card(
-                  color: const Color.fromARGB(255, 35, 64, 107),
                   child: ListTile(
                     isThreeLine: true,
                     title: Text('Razao social :${data['nomeCliente']}'),
