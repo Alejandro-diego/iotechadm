@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:iotechadm/credenciais.dart';
 import 'package:iotechadm/models/data_client_provider.dart';
 import 'package:iotechadm/models/data_produto_provider.dart';
 import 'package:iotechadm/models/data_servicos_provider.dart';
@@ -12,6 +13,11 @@ import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await apagarSenhaAntiga();
+  } catch (e) {
+    debugPrint('Não foi possível apagar a senha antiga: $e');
+  }
   await Firebase.initializeApp(
     options: const FirebaseOptions(
         apiKey: "AIzaSyDqf3U28O24RuC9MD624cOtKHBM7NigBck",
