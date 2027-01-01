@@ -14,6 +14,7 @@ import 'package:iotechadm/telas/list_produc.dart';
 import 'package:iotechadm/telas/lista_clientes.dart';
 import 'package:iotechadm/telas/lista_de_servicios2.dart';
 //import 'package:iotechadm/telas/lista_de_servicos.dart';
+import 'package:iotechadm/telas/lista_orcamentos.dart';
 import 'package:iotechadm/telas/ordem_page.dart';
 import 'package:iotechadm/telas/vendas_page.dart';
 import 'package:iotechadm/theme.dart';
@@ -112,6 +113,11 @@ class _HomePageState extends State<HomePage> {
                 icone: Icons.people,
                 texto: 'Lista de Clientes',
                 onPressed: () => _abrir(const ListClientes()),
+              ),
+              _BotaoGrade(
+                icone: Icons.receipt_long,
+                texto: 'Lista de Orçamentos',
+                onPressed: () => _abrir(const ListaOrcamentos()),
               ),
             ],
           ),

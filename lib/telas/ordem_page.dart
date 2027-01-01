@@ -1,10 +1,13 @@
 // ignore: must_be_immutable
 import 'package:brasil_fields/brasil_fields.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:iotechadm/models/data_client_provider.dart';
 import 'package:iotechadm/models/data_produto_provider.dart';
 import 'package:iotechadm/models/data_servicos_provider.dart';
+import 'package:iotechadm/models/orcamento.dart';
 import 'package:iotechadm/models/total.dart';
+import 'package:iotechadm/telas/components/campo_formulario.dart';
 import 'package:iotechadm/telas/list_produc.dart';
 import 'package:iotechadm/telas/lista_clientes.dart';
 import 'package:iotechadm/telas/lista_de_servicios2.dart';
@@ -15,9 +18,12 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class OrdemPage extends StatefulWidget {
-  const OrdemPage({super.key, required this.numeroOrdem});
+  const OrdemPage({super.key, required this.numeroOrdem, this.dataOriginal});
 
   final String numeroOrdem;
+
+  /// Data de criação, quando a tela edita um orçamento já salvo.
+  final Timestamp? dataOriginal;
 
   @override
   State<OrdemPage> createState() => _OrdemPageState();
@@ -28,9 +34,14 @@ class _OrdemPageState extends State<OrdemPage> {
   TextEditingController veiculo = TextEditingController();
 
   late String _name = "";
+  bool _salvando = false;
+  final _desconto = TextEditingController();
   @override
   void initState() {
     initializeDateFormatting();
+
+    final percentual = context.read<TotalPrice>().percentual;
+    if (percentual > 0) _desconto.text = percentualFormatado(percentual);
 
     _getNome();
     super.initState();
@@ -40,6 +51,7 @@ class _OrdemPageState extends State<OrdemPage> {
   void dispose() {
     placa.dispose();
     veiculo.dispose();
+    _desconto.dispose();
     super.dispose();
   }
 
@@ -281,6 +293,7 @@ class _OrdemPageState extends State<OrdemPage> {
                 height: 40,
                 width: 120,
                 child: TextField(
+                  controller: _desconto,
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(
                     suffixText: '%',
@@ -301,10 +314,62 @@ class _OrdemPageState extends State<OrdemPage> {
                 ),
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 8, 8, 24),
+              child: BotaoFormulario(
+                texto: _salvando ? 'Salvando...' : 'Salvar orçamento',
+                onPressed: _salvando ? null : _salvar,
+              ),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> _salvar() async {
+    final servicos = context.read<DataServicosProvider>().servicoItem;
+    final produtos = context.read<DataProdutoProvider>().produtosItem;
+    final messenger = ScaffoldMessenger.of(context);
+
+    if (servicos.isEmpty && produtos.isEmpty) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Adicione um serviço ou produto.')),
+      );
+      return;
+    }
+
+    final dados = dadosDoOrcamento(
+      numero: widget.numeroOrdem,
+      cliente:
+          context.read<DataClienteProvider>().dataClientProvider?.nomeClient ??
+          'Consumidor Final',
+      atendente: _name,
+      servicos: servicos,
+      produtos: produtos,
+      total: context.read<TotalPrice>(),
+    );
+
+    setState(() => _salvando = true);
+    try {
+      // O número é o id do documento: salvar de novo atualiza, sem duplicar.
+      await FirebaseFirestore.instance
+          .collection('orcamentos')
+          .doc(widget.numeroOrdem)
+          .set({
+            ...dados,
+            'data': widget.dataOriginal ?? Timestamp.now(),
+          }, SetOptions(merge: true));
+      messenger.showSnackBar(
+        const SnackBar(content: Text('Orçamento salvo.')),
+      );
+      if (mounted) Navigator.of(context).pop();
+    } catch (erro) {
+      messenger.showSnackBar(
+        SnackBar(content: Text('Erro ao salvar o orçamento: $erro')),
+      );
+      if (mounted) setState(() => _salvando = false);
+    }
   }
 
   Future<void> _getNome() async {
