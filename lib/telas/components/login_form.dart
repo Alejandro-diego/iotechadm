@@ -1,15 +1,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:iotechadm/constants.dart';
+import 'package:iotechadm/credenciais.dart';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:shared_preferences/shared_preferences.dart';
-
-
 class LoginForm extends StatefulWidget {
-  const LoginForm({
-    super.key,
-  });
+  const LoginForm({super.key});
 
   @override
   State<LoginForm> createState() => _LoginFormState();
@@ -22,7 +18,7 @@ class _LoginFormState extends State<LoginForm> {
 
   @override
   void initState() {
-    _obtenerCredenciales();
+    _lembrarEmail();
     super.initState();
   }
 
@@ -37,77 +33,78 @@ class _LoginFormState extends State<LoginForm> {
   Widget build(BuildContext context) {
     return Form(
       key: valid,
-      child: Column(
-        children: [
-          TextFormField(
-            keyboardType: TextInputType.emailAddress,
-            textInputAction: TextInputAction.next,
-            controller: email,
-            decoration: const InputDecoration(
-              labelText: "E-mail",
-              prefixIcon: Padding(
-                padding: EdgeInsets.all(defaultPadding),
-                child: Icon(Icons.person),
-              ),
-            ),
-            validator: (value) {
-              if (value == null || value.isEmpty) {
-                return 'Ingresar e-mail';
-              }
-              return null;
-            },
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: defaultPadding),
-            child: TextFormField(
-              controller: senha,
-              textInputAction: TextInputAction.done,
-              obscureText: true,
+      child: AutofillGroup(
+        child: Column(
+          children: [
+            TextFormField(
+              keyboardType: TextInputType.emailAddress,
+              textInputAction: TextInputAction.next,
+              controller: email,
+              autofillHints: const [AutofillHints.username],
               decoration: const InputDecoration(
-                labelText: "Senha",
+                labelText: "E-mail",
                 prefixIcon: Padding(
                   padding: EdgeInsets.all(defaultPadding),
-                  child: Icon(Icons.lock),
+                  child: Icon(Icons.person),
                 ),
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
-                  return 'Ingresar Senha';
+                  return 'Ingresar e-mail';
                 }
                 return null;
               },
             ),
-          ),
-          const SizedBox(height: defaultPadding),
-          Hero(
-            tag: "login_btn",
-            child: ElevatedButton(
-              onPressed: () {
-                colocarCredenciales();
-                sigIN();
-              },
-              child: Text(
-                "Login".toUpperCase(),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: defaultPadding),
+              child: TextFormField(
+                controller: senha,
+                textInputAction: TextInputAction.done,
+                obscureText: true,
+                autofillHints: const [AutofillHints.password],
+                onFieldSubmitted: (_) => _entrar(),
+                decoration: const InputDecoration(
+                  labelText: "Senha",
+                  prefixIcon: Padding(
+                    padding: EdgeInsets.all(defaultPadding),
+                    child: Icon(Icons.lock),
+                  ),
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'Ingresar Senha';
+                  }
+                  return null;
+                },
               ),
             ),
-          ),
-          const SizedBox(height: defaultPadding),
-        
-        ],
+            const SizedBox(height: defaultPadding),
+            Hero(
+              tag: "login_btn",
+              child: ElevatedButton(
+                onPressed: _entrar,
+                child: Text("Login".toUpperCase()),
+              ),
+            ),
+            const SizedBox(height: defaultPadding),
+          ],
+        ),
       ),
     );
   }
 
-  Future<void> _obtenerCredenciales() async {
-    SharedPreferences preference = await SharedPreferences.getInstance();
-    setState(() {
-      senha.text = preference.getString('password') ?? '';
-      email.text = preference.getString('email') ?? '';
-    });
+  Future<void> _lembrarEmail() async {
+    final salvo = await lerEmailSalvo();
+    if (mounted && email.text.isEmpty) email.text = salvo;
+  }
+
+  void _entrar() {
+    if (!valid.currentState!.validate()) return;
+    salvarEmail(email.text.trim()).ignore();
+    sigIN();
   }
 
   Future sigIN() async {
-    debugPrint(email.text);
     late String error = "erro";
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
@@ -120,6 +117,8 @@ class _LoginFormState extends State<LoginForm> {
         error = "E-mail não registrado";
       } else if (e.code == 'wrong-password') {
         error = "Senha invalida";
+      } else if (e.code == 'invalid-credential') {
+        error = "E-mail ou senha incorretos";
       } else if (e.code == 'too-many-requests') {
         error = "Sua conta foi bloqueda temporariaramente";
       }
@@ -128,23 +127,9 @@ class _LoginFormState extends State<LoginForm> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           backgroundColor: Colors.black,
-          content: Text(
-            error,
-            style: const TextStyle(color: Colors.white),
-          ),
+          content: Text(error, style: const TextStyle(color: Colors.white)),
         ),
       );
     }
-  }
-
-  Future<void> colocarCredenciales() async {
-    SharedPreferences preference = await SharedPreferences.getInstance();
-
-    setState(
-      () {
-        preference.setString('email', email.text);
-        preference.setString('password', senha.text);
-      },
-    );
   }
 }
