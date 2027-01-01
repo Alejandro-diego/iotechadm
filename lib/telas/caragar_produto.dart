@@ -61,6 +61,7 @@ class _CargarProdutoState extends State<CargarProduto> {
       _db.collection('Products').doc().set({
         'category': category.toLowerCase(),
         'description': descripcion.text,
+        'marca': marca.text,
         'nameProduct': produto.text,
         'barCode': code.text,
         'mainUrl': mainUrl.text,

@@ -48,6 +48,7 @@ class _DetailPageState extends State<DetailPage> {
     context.read<DataProdutoProvider>().addItem(
       DataProduto(
         codigo: data["barCode"]?.toString() ?? 's/c',
+        documentId: widget.documentId,
         quantidade: _quantidade,
         stock: stock,
         precioDeVendaTotalDeItens: UtilBrasilFields.obterReal(

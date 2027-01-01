@@ -1,23 +1,30 @@
-import 'package:iotechadm/theme.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:iotechadm/telas/lista_orcamentos.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Tela provisória, até o funcionamento das vendas ser definido.
-class VendasPage extends StatelessWidget {
+/// Vendas feitas a partir dos orçamentos.
+class VendasPage extends StatefulWidget {
   const VendasPage({super.key});
+
+  @override
+  State<VendasPage> createState() => _VendasPageState();
+}
+
+class _VendasPageState extends State<VendasPage> {
+  final _vendas = FirebaseFirestore.instance
+      .collection('vendas')
+      .orderBy('data', descending: true)
+      .snapshots();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Vendas')),
-      body: const Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          spacing: 16,
-          children: [
-            Icon(Icons.point_of_sale, size: 64, color: AppCores.icone),
-            Text('Em breve', style: TextStyle(fontSize: 20)),
-          ],
-        ),
+      body: ListaDeCartoes(
+        stream: _vendas,
+        vazio: 'Nenhuma venda feita.',
+        cartao: (doc) =>
+            CartaoOrcamento(key: ValueKey(doc.id), dados: doc.data()),
       ),
     );
   }

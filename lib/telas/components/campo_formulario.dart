@@ -113,7 +113,7 @@ class BotaoFormulario extends StatelessWidget {
   });
 
   final String texto;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {

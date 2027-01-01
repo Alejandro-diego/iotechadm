@@ -67,6 +67,8 @@ class _ListProductState extends State<ListProduct> {
                     subtitle: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        if ((data['marca'] ?? '') != '')
+                          Text('Marca :${data['marca']}'),
                         Text('Code n° :${data['barCode']}'),
                        
                         Row(
@@ -83,6 +85,7 @@ class _ListProductState extends State<ListProduct> {
                                     builder: (context) => EditPage(
                                       documentId: docId,
                                       nameProduct: data['nameProduct'],
+                                      marca: data['marca'] ?? '',
                                       price: data['price'],
                                       mainUrl: data['mainUrl'],
                                       code: data['barCode'] ?? 's/c',
