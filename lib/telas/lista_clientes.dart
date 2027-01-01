@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:iotechadm/models/data_client.dart';
 import 'package:iotechadm/models/data_client_provider.dart';
 import 'package:iotechadm/theme.dart';
+import 'package:iotechadm/utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -20,6 +21,17 @@ class _ListClientesState extends State<ListClientes> {
   late bool find = false;
   final _searchController = TextEditingController();
 
+  late final _clientes = FirebaseFirestore.instance
+      .collection('clientes')
+      .orderBy('nomeCliente', descending: find)
+      .snapshots();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,12 +45,7 @@ class _ListClientesState extends State<ListClientes> {
         ),
       ),
       body: StreamBuilder<QuerySnapshot>(
-        stream: FirebaseFirestore.instance
-            .collection('clientes')
-            //.where('stock' ,isEqualTo : null)
-            .orderBy('nomeCliente', descending: find)
-            .startAt([_searchController.text.toUpperCase()]).endAt(
-                ['${_searchController.text.toUpperCase()}\uf8ff']).snapshots(),
+        stream: _clientes,
         builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
           if (snapshot.hasError) {
             return const Text('Something went wrong');
@@ -48,8 +55,21 @@ class _ListClientesState extends State<ListClientes> {
             return const Text("Carregando");
           }
 
+          // O Firestore diferencia maiúsculas, então o filtro é feito aqui.
+          final encontrados = snapshot.data!.docs.where((document) {
+            final data = document.data()! as Map<String, dynamic>;
+            return Utils.combinaBusca(_searchController.text, [
+              data['nomeCliente'],
+              data['cpfCnpj'],
+              data['telefone'],
+            ]);
+          });
+          if (encontrados.isEmpty) {
+            return const Center(child: Text('Nenhum cliente encontrado.'));
+          }
+
           return ListView(
-            children: snapshot.data!.docs.map((DocumentSnapshot document) {
+            children: encontrados.map((DocumentSnapshot document) {
               Map<String, dynamic> data =
                   document.data()! as Map<String, dynamic>;
 

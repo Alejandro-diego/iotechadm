@@ -3,6 +3,7 @@ import 'package:iotechadm/telas/components/edit_product.dart';
 import 'package:iotechadm/telas/detalles_do_produto.dart';
 
 import 'package:iotechadm/theme.dart';
+import 'package:iotechadm/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 class ListProduct extends StatefulWidget {
@@ -21,6 +22,17 @@ class _ListProductState extends State<ListProduct> {
 
   final _searchController = TextEditingController();
 
+  late final _produtos = db
+      .collection('Products')
+      .orderBy('nameProduct', descending: find)
+      .snapshots();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -35,13 +47,7 @@ class _ListProductState extends State<ListProduct> {
       ),
 
       body: StreamBuilder<QuerySnapshot>(
-        stream: FirebaseFirestore.instance
-            .collection('Products')
-            // .where('produc' ,arrayContainsAny: ['CERA'])
-            .orderBy('nameProduct', descending: find)
-            .startAt([_searchController.text.toUpperCase()])
-            .endAt(['${_searchController.text.toUpperCase()}\uf8ff'])
-            .snapshots(),
+        stream: _produtos,
         builder: (BuildContext context, AsyncSnapshot<QuerySnapshot> snapshot) {
           if (snapshot.hasError) {
             return const Text('Something went wrong');
@@ -51,8 +57,21 @@ class _ListProductState extends State<ListProduct> {
             return const Text("Carregando");
           }
 
+          // O Firestore diferencia maiúsculas, então o filtro é feito aqui.
+          final encontrados = snapshot.data!.docs.where((document) {
+            final data = document.data()! as Map<String, dynamic>;
+            return Utils.combinaBusca(_searchController.text, [
+              data['nameProduct'],
+              data['marca'],
+              data['barCode'],
+            ]);
+          });
+          if (encontrados.isEmpty) {
+            return const Center(child: Text('Nenhum produto encontrado.'));
+          }
+
           return ListView(
-            children: snapshot.data!.docs.map((DocumentSnapshot document) {
+            children: encontrados.map((DocumentSnapshot document) {
               String docId = document.id;
               // Imprime o ID do documento no console
               Map<String, dynamic> data =
