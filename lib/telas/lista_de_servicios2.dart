@@ -1,8 +1,10 @@
+import 'package:brasil_fields/brasil_fields.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:iotechadm/models/data_servicos.dart';
 import 'package:iotechadm/models/data_servicos_provider.dart';
 import 'package:iotechadm/models/total.dart';
 import 'package:iotechadm/theme.dart';
+import 'package:iotechadm/utils.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -58,11 +60,9 @@ class _ListaDeServicios2State extends State<ListaDeServicios2> {
           return ListView.builder(
             itemCount: items.length,
             itemBuilder: (context, index) {
-              final precoUnitario =
-                  double.tryParse(
-                    items[index]['precoDoServico'].replaceAll(',', '.'),
-                  ) ??
-                  0.0;
+              final precoUnitario = Utils.valorReal(
+                items[index]['precoDoServico'],
+              );
               _cantidades.add(1);
               final documentos = items[index];
               return Card(
@@ -112,9 +112,11 @@ class _ListaDeServicios2State extends State<ListaDeServicios2> {
                                               nomeDoServico:
                                                   documentos['nomeDoServico'],
                                               precoDoServico:
-                                                  (precoUnitario *
-                                                          _cantidades[index])
-                                                      .toString(),
+                                                  UtilBrasilFields.obterReal(
+                                                    precoUnitario *
+                                                        _cantidades[index],
+                                                    moeda: false,
+                                                  ),
                                               codigoDoServico:
                                                   documentos['codigoDoServico'],
                                               quantidade: _cantidades[index],
@@ -138,7 +140,11 @@ class _ListaDeServicios2State extends State<ListaDeServicios2> {
                   trailing: Column(
                     children: [
                       Text('Total'),
-                      Text('R\$${precoUnitario * _cantidades[index]}'),
+                      Text(
+                        UtilBrasilFields.obterReal(
+                          precoUnitario * _cantidades[index],
+                        ),
+                      ),
                     ],
                   ),
                 ),
