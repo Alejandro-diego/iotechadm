@@ -13,4 +13,9 @@ class DataClienteProvider with ChangeNotifier {
 
     notifyListeners();
   }
+
+  void clear() {
+    _dataClient = null;
+    notifyListeners();
+  }
 }

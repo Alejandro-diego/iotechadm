@@ -3,15 +3,22 @@
 import 'dart:math';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:iotechadm/models/data_client_provider.dart';
+import 'package:iotechadm/models/data_produto_provider.dart';
+import 'package:iotechadm/models/data_servicos_provider.dart';
+import 'package:iotechadm/models/total.dart';
 import 'package:iotechadm/telas/caragar_cliente.dart';
 import 'package:iotechadm/telas/caragar_produto.dart';
+import 'package:iotechadm/telas/carregar_servico.dart';
 import 'package:iotechadm/telas/list_produc.dart';
 import 'package:iotechadm/telas/lista_clientes.dart';
 import 'package:iotechadm/telas/lista_de_servicios2.dart';
 //import 'package:iotechadm/telas/lista_de_servicos.dart';
 import 'package:iotechadm/telas/ordem_page.dart';
+import 'package:iotechadm/telas/vendas_page.dart';
 import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -29,6 +36,12 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _novoOrcamento() {
+    // Cada orçamento começa vazio, sem os dados do anterior.
+    context.read<DataClienteProvider>().clear();
+    context.read<DataServicosProvider>().clear();
+    context.read<DataProdutoProvider>().clear();
+    context.read<TotalPrice>().clearValores();
+
     String generatedNumber = '';
     for (int i = 0; i < 9; i++) {
       generatedNumber += (random.nextInt(9) + 1).toString();
@@ -65,6 +78,11 @@ class _HomePageState extends State<HomePage> {
                 onPressed: _novoOrcamento,
               ),
               _BotaoGrade(
+                icone: Icons.point_of_sale,
+                texto: 'Vendas',
+                onPressed: () => _abrir(const VendasPage()),
+              ),
+              _BotaoGrade(
                 icone: Icons.person_add,
                 texto: 'Carregar Cliente',
                 onPressed: () => _abrir(const CargarCliente()),
@@ -73,6 +91,11 @@ class _HomePageState extends State<HomePage> {
                 icone: Icons.add_box,
                 texto: 'Carregar Produto',
                 onPressed: () => _abrir(const CargarProduto()),
+              ),
+              _BotaoGrade(
+                icone: Icons.home_repair_service,
+                texto: 'Carregar Serviços',
+                onPressed: () => _abrir(const CarregarServico()),
               ),
               _BotaoGrade(
                 icone: Icons.inventory_2,

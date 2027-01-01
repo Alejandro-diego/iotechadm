@@ -19,5 +19,10 @@ void removeServico(DataServicos datosServicos) {
     notifyListeners();
   }
 
+  void clear() {
+    _listServicos.clear();
+    notifyListeners();
+  }
+
 
 }

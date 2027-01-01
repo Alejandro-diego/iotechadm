@@ -8,7 +8,6 @@ import 'package:iotechadm/models/total.dart';
 import 'package:iotechadm/telas/list_produc.dart';
 import 'package:iotechadm/telas/lista_clientes.dart';
 import 'package:iotechadm/telas/lista_de_servicios2.dart';
-import 'package:iotechadm/telas/lista_de_servicos.dart';
 import 'package:iotechadm/utils.dart';
 import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -77,17 +76,20 @@ class _OrdemPageState extends State<OrdemPage> {
                           '   Cliente : ',
                           style: TextStyle(color: AppCores.noCartao),
                         ),
-                        Text(
-                          context
+                        Expanded(
+                          child: Text(
+                            context
+                                        .watch<DataClienteProvider>()
+                                        .dataClientProvider !=
+                                    null
+                                ? context
                                       .watch<DataClienteProvider>()
-                                      .dataClientProvider !=
-                                  null
-                              ? context
-                                    .watch<DataClienteProvider>()
-                                    .dataClientProvider!
-                                    .nomeClient
-                              : 'Consumidor Final ',
-                          style: const TextStyle(color: AppCores.noCartao),
+                                      .dataClientProvider!
+                                      .nomeClient
+                                : 'Consumidor Final ',
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: AppCores.noCartao),
+                          ),
                         ),
                       ],
                     ),
@@ -152,11 +154,9 @@ class _OrdemPageState extends State<OrdemPage> {
                                 'R\$ ${data.servicoItem[index].precoDoServico}',
                               ),
                               onLongPress: () {
-                                final valorServicoDouble = double.parse(
-                                  data.servicoItem[index].precoDoServico
-                                      .replaceAll(',', '.'),
+                                final valorServicoDouble = Utils.valorReal(
+                                  data.servicoItem[index].precoDoServico,
                                 );
-                                debugPrint(valorServicoDouble.toString());
                                 context.read<TotalPrice>().addTotal(
                                   -valorServicoDouble,
                                 );
@@ -231,11 +231,10 @@ class _OrdemPageState extends State<OrdemPage> {
                                 'R\$ ${data.produtosItem[index].precioDeVendaTotalDeItens}',
                               ),
                               onLongPress: () {
-                                final valorDaPecaDouble = double.parse(
+                                final valorDaPecaDouble = Utils.valorReal(
                                   data
                                       .produtosItem[index]
-                                      .precioDeVendaTotalDeItens
-                                      .replaceAll(',', '.'),
+                                      .precioDeVendaTotalDeItens,
                                 );
 
                                 context.read<TotalPrice>().addTotal(

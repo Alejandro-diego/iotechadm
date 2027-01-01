@@ -4,6 +4,7 @@ import 'package:iotechadm/models/data_produto.dart';
 import 'package:iotechadm/models/data_produto_provider.dart';
 import 'package:iotechadm/models/total.dart';
 import 'package:iotechadm/theme.dart';
+import 'package:iotechadm/utils.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:provider/provider.dart';
@@ -33,6 +34,38 @@ class _DetailPageState extends State<DetailPage> {
 
   late int unit = 1;
 
+  void _agregar(Map<String, dynamic> data, int stock) {
+    final precoUnitario = Utils.valorReal(data["price"]);
+    if (precoUnitario <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Produto sem preço de venda.')),
+      );
+      return;
+    }
+    final totalDoItem = precoUnitario * _quantidade;
+
+    context.read<TotalPrice>().addTotal(totalDoItem);
+    context.read<DataProdutoProvider>().addItem(
+      DataProduto(
+        codigo: data["barCode"]?.toString() ?? 's/c',
+        quantidade: _quantidade,
+        stock: stock,
+        precioDeVendaTotalDeItens: UtilBrasilFields.obterReal(
+          totalDoItem,
+          moeda: false,
+        ),
+        description: (data["description"] ?? data["nameProduct"] ?? '')
+            .toString(),
+        precoUnitario: UtilBrasilFields.obterReal(precoUnitario, moeda: false),
+      ),
+    );
+
+    // Fecha os detalhes e a lista, voltando ao orçamento.
+    Navigator.of(context)
+      ..pop()
+      ..pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,7 +88,7 @@ class _DetailPageState extends State<DetailPage> {
               Map<String, dynamic> data =
                   snapshot.data!.data() as Map<String, dynamic>;
 
-                  int stock = int.parse(data["stock"]?.toString() ?? "0");
+                  int stock = int.tryParse(data["stock"]?.toString() ?? "") ?? 0;
 
               return Center(
                 child: Column(
@@ -164,22 +197,9 @@ class _DetailPageState extends State<DetailPage> {
                     const Spacer(),
                     
                     widget.isNotShell
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              ElevatedButton(
-                                onPressed: () {
-                                  Navigator.of(context).pop();
-                                },
-                                child: const Text("OK"),
-                              ),
-                              ElevatedButton(
-                                  onPressed: () async {
-                                    produc.doc(data["produtos"]).delete();
-                                    Navigator.of(context).pop();
-                                  },
-                                  child: const Text("Apagar"))
-                            ],
+                        ? ElevatedButton(
+                            onPressed: () => Navigator.of(context).pop(),
+                            child: const Text("OK"),
                           )
                         : ElevatedButton(
                           onPressed: stock <= 0   
@@ -192,34 +212,7 @@ class _DetailPageState extends State<DetailPage> {
                                     'stock': data["stock"],
                                   });
                                 }
-                              : () async {
-                                  context.read<TotalPrice>().addTotal(
-                                      double.parse(data["preciodeVenda"]
-                                              .toString()
-                                              .replaceAll(',', '.')) *
-                                          _quantidade);
-
-                                  context
-                                      .read<DataProdutoProvider>()
-                                      .addItem(
-                                        DataProduto(
-                                            codigo: data["produto"],
-                                            quantidade: _quantidade,
-                                            stock: data['stock'],
-                                            precioDeVendaTotalDeItens:
-                               UtilBrasilFields.obterReal(double.parse(
-                                                data["preciodeVenda"]
-                                                    .toString()
-                                                    .replaceAll(',', '.')) *
-                                            _quantidade ,moeda: false),
-                                            description:
-                                                data["description"],
-                                            precoUnitario: ''),
-                                      );
-
-                                  Navigator.of(context).pop();
-                                   Navigator.of(context).pop();
-                                },
+                              : () => _agregar(data, stock),
                           child: const Text("Agregar Produto"),
                         ),
                         

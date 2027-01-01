@@ -20,4 +20,9 @@ class DataProdutoProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void clear() {
+    _listprodutos.clear();
+    notifyListeners();
+  }
+
 }

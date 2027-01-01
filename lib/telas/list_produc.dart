@@ -99,7 +99,7 @@ class _ListProductState extends State<ListProduct> {
                                   MaterialPageRoute(
                                     builder: (context) => DetailPage(
                                       documentId: docId,
-                                      isNotShell: false,
+                                      isNotShell: !widget.paraVenda,
                                     ),
                                   ),
                                 );
