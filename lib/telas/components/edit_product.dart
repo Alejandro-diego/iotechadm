@@ -9,6 +9,7 @@ class EditPage extends StatefulWidget {
     super.key,
     required this.documentId,
     required this.nameProduct,
+    required this.marca,
     required this.price,
     required this.mainUrl,
     required this.code,
@@ -17,6 +18,7 @@ class EditPage extends StatefulWidget {
 
   final String documentId;
   final String nameProduct;
+  final String marca;
   final String price;
   final String mainUrl;
   final String code;
@@ -54,6 +56,7 @@ class _EditPageState extends State<EditPage> {
   void initState() {
     if (widget.documentId.isNotEmpty) {
       produto.text = widget.nameProduct;
+      marca.text = widget.marca;
       price.text = widget.price;
       mainUrl.text = widget.mainUrl;
       code.text = widget.code;
@@ -70,6 +73,7 @@ class _EditPageState extends State<EditPage> {
             .doc(widget.documentId)
             .update({
               'nameProduct': produto.text,
+              'marca': marca.text,
               'price': price.text,
               'mainUrl': mainUrl.text,
               'barCode': code.text,
@@ -114,6 +118,12 @@ class _EditPageState extends State<EditPage> {
             controller: produto,
             rotulo: 'Nome do Produto',
             icone: Icons.assignment,
+            obrigatorio: false,
+          ),
+          CampoFormulario(
+            controller: marca,
+            rotulo: 'Marca',
+            icone: Icons.sell_outlined,
             obrigatorio: false,
           ),
           CampoFormulario(
