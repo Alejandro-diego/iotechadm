@@ -24,6 +24,8 @@ void main() {
       db.collection('orcamentos').doc('1').set({
         'numero': '1',
         'cliente': 'Maria',
+        'clienteCpfCnpj': '12.345.678/0001-95',
+        'clienteEndereco': 'Rua A, 10 - Centro',
         'produtos': produtos,
         'servicos': [
           {
@@ -67,6 +69,18 @@ void main() {
     expect(await estoque('a'), '3');
   });
 
+  test('apaga o orçamento, mas não depois de vendido', () async {
+    await orcamento([item('a', '11', 2)]);
+    expect(await apagarOrcamento(db, '1'), isNull);
+    expect((await db.collection('orcamentos').get()).docs, isEmpty);
+    expect(await estoque('a'), '5');
+
+    await orcamento([item('a', '11', 2)]);
+    await venderOrcamento(db, '1');
+    expect(await apagarOrcamento(db, '1'), contains('já foi vendido'));
+    expect((await db.collection('orcamentos').get()).docs, hasLength(1));
+  });
+
   test('sem estoque suficiente, nada é gravado', () async {
     await db.collection('Products').doc('b').set({'barCode': '22', 'stock': 1});
     await orcamento([item('a', '11', 2), item('b', '22', 2)]);
@@ -102,7 +116,7 @@ void main() {
 
     final denovo = dadosDoOrcamento(
       numero: '1',
-      cliente: cliente.dataClientProvider!.nomeClient,
+      cliente: cliente.dataClientProvider,
       atendente: '',
       servicos: servicos.servicoItem,
       produtos: produtos.produtosItem,
@@ -110,6 +124,8 @@ void main() {
     );
     for (final campo in [
       'cliente',
+      'clienteCpfCnpj',
+      'clienteEndereco',
       'servicos',
       'produtos',
       'totalSemDesconto',

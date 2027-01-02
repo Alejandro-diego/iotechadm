@@ -16,21 +16,24 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ListaOrcamentos extends StatefulWidget {
-  const ListaOrcamentos({super.key});
+  const ListaOrcamentos({super.key, this.db});
+
+  /// Só para os testes; no app é o Firestore.
+  final FirebaseFirestore? db;
 
   @override
   State<ListaOrcamentos> createState() => _ListaOrcamentosState();
 }
 
 class _ListaOrcamentosState extends State<ListaOrcamentos> {
-  final _db = FirebaseFirestore.instance;
+  late final _db = widget.db ?? FirebaseFirestore.instance;
   late final _orcamentos = _db
       .collection('orcamentos')
       .orderBy('data', descending: true)
       .snapshots();
 
-  /// Número do orçamento sendo vendido, para evitar toque duplo.
-  String? _vendendo;
+  /// Número do orçamento sendo vendido ou apagado, para evitar toque duplo.
+  String? _ocupado;
 
   void _avisar(String texto) =>
       ScaffoldMessenger.of(context)
@@ -102,38 +105,79 @@ class _ListaOrcamentosState extends State<ListaOrcamentos> {
   }
 
   Future<void> _vender(String numero, Map<String, dynamic> dados) async {
-    final confirmou = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Confirmar venda'),
-        content: Text(
+    final confirmou = await _confirmar(
+      titulo: 'Confirmar venda',
+      texto:
           'Vender para ${dados['cliente']} por '
           '${CartaoOrcamento.real(dados['total'])}? '
           'Os produtos serão baixados do estoque.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancelar'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Vender'),
-          ),
-        ],
-      ),
+      acao: 'Vender',
     );
-    if (confirmou != true || !mounted) return;
+    if (!confirmou || !mounted) return;
 
-    setState(() => _vendendo = numero);
+    setState(() => _ocupado = numero);
     try {
       final motivo = await venderOrcamento(_db, numero);
       if (mounted) _avisar(motivo ?? 'Venda registrada.');
     } catch (erro) {
       if (mounted) _avisar('Erro ao registrar a venda: $erro');
     } finally {
-      if (mounted) setState(() => _vendendo = null);
+      if (mounted) setState(() => _ocupado = null);
     }
+  }
+
+  Future<void> _apagar(String numero, Map<String, dynamic> dados) async {
+    final confirmou = await _confirmar(
+      titulo: 'Apagar orçamento',
+      texto:
+          'Apagar o orçamento N° $numero de ${dados['cliente']}, no valor de '
+          '${CartaoOrcamento.real(dados['total'])}? '
+          'Não é possível desfazer.',
+      acao: 'Apagar',
+      perigo: true,
+    );
+    if (!confirmou || !mounted) return;
+
+    setState(() => _ocupado = numero);
+    try {
+      final motivo = await apagarOrcamento(_db, numero);
+      if (mounted) _avisar(motivo ?? 'Orçamento apagado.');
+    } catch (erro) {
+      if (mounted) _avisar('Erro ao apagar o orçamento: $erro');
+    } finally {
+      if (mounted) setState(() => _ocupado = null);
+    }
+  }
+
+  Future<bool> _confirmar({
+    required String titulo,
+    required String texto,
+    required String acao,
+    bool perigo = false,
+  }) async {
+    final resposta = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(titulo),
+        content: Text(texto),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancelar'),
+          ),
+          TextButton(
+            style: perigo
+                ? TextButton.styleFrom(
+                    foregroundColor: AppCores.perigoNoCartao,
+                  )
+                : null,
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(acao),
+          ),
+        ],
+      ),
+    );
+    return resposta ?? false;
   }
 
   @override
@@ -145,7 +189,7 @@ class _ListaOrcamentosState extends State<ListaOrcamentos> {
         vazio: 'Nenhum orçamento salvo.',
         cartao: (doc) {
           final dados = doc.data();
-          final livre = dados['vendidoEm'] == null && _vendendo == null;
+          final livre = dados['vendidoEm'] == null && _ocupado == null;
           return CartaoOrcamento(
             key: ValueKey(doc.id),
             dados: dados,
@@ -164,6 +208,12 @@ class _ListaOrcamentosState extends State<ListaOrcamentos> {
                 icon: const Icon(Icons.point_of_sale),
                 tooltip: 'Vender',
                 onPressed: livre ? () => _vender(doc.id, dados) : null,
+              ),
+              IconButton(
+                icon: const Icon(Icons.delete),
+                color: AppCores.perigoNoCartao,
+                tooltip: 'Apagar',
+                onPressed: livre ? () => _apagar(doc.id, dados) : null,
               ),
             ],
           );

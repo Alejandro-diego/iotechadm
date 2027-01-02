@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Só os usuários desta lista usam o app.
+    // O UID fica no console: Authentication > Users > "User UID".
+    // Para mais pessoas: ['uid1', 'uid2']
+    function autorizado() {
+      return request.auth != null
+        && request.auth.uid in ['COLE_AQUI_O_SEU_UID'];
+    }
+
+    match /Products/{id} {
+      allow read, write: if autorizado();
+    }
+
+    match /producFaltante/{id} {
+      allow read, write: if autorizado();
+    }
+
+    // Clientes e serviços: cadastrar e editar, sem apagar.
+    match /clientes/{id} {
+      allow read, create, update: if autorizado();
+    }
+
+    match /servicos/{id} {
+      allow read, create, update: if autorizado();
+    }
+
+    // Orçamento já vendido não pode ser alterado nem apagado.
+    match /orcamentos/{id} {
+      allow read, create: if autorizado();
+      allow update, delete: if autorizado()
+        && resource.data.get('vendidoEm', null) == null;
+    }
+
+    // Venda registrada não pode ser alterada nem apagada.
+    match /vendas/{id} {
+      allow read, create: if autorizado();
+    }
+
+    // Qualquer outra coleção fica bloqueada.
+  }
+}

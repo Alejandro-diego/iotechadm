@@ -12,18 +12,20 @@ class LoginForm extends StatefulWidget {
 }
 
 class _LoginFormState extends State<LoginForm> {
+  final atendente = TextEditingController();
   final email = TextEditingController();
   final senha = TextEditingController();
   final valid = GlobalKey<FormState>();
 
   @override
   void initState() {
-    _lembrarEmail();
+    _lembrarDados();
     super.initState();
   }
 
   @override
   void dispose() {
+    atendente.dispose();
     email.dispose();
     senha.dispose();
     super.dispose();
@@ -36,6 +38,26 @@ class _LoginFormState extends State<LoginForm> {
       child: AutofillGroup(
         child: Column(
           children: [
+            TextFormField(
+              keyboardType: TextInputType.name,
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.next,
+              controller: atendente,
+              decoration: const InputDecoration(
+                labelText: "Nome do atendente",
+                prefixIcon: Padding(
+                  padding: EdgeInsets.all(defaultPadding),
+                  child: Icon(Icons.badge),
+                ),
+              ),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Informe o nome do atendente';
+                }
+                return null;
+              },
+            ),
+            const SizedBox(height: defaultPadding),
             TextFormField(
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.next,
@@ -93,14 +115,18 @@ class _LoginFormState extends State<LoginForm> {
     );
   }
 
-  Future<void> _lembrarEmail() async {
-    final salvo = await lerEmailSalvo();
-    if (mounted && email.text.isEmpty) email.text = salvo;
+  Future<void> _lembrarDados() async {
+    final emailSalvo = await lerEmailSalvo();
+    final nomeSalvo = await lerAtendente();
+    if (!mounted) return;
+    if (email.text.isEmpty) email.text = emailSalvo;
+    if (atendente.text.isEmpty) atendente.text = nomeSalvo;
   }
 
   void _entrar() {
     if (!valid.currentState!.validate()) return;
     salvarEmail(email.text.trim()).ignore();
+    salvarAtendente(atendente.text.trim()).ignore();
     sigIN();
   }
 

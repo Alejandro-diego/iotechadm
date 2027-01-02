@@ -13,7 +13,7 @@ import 'package:iotechadm/utils.dart';
 /// Os totais vão como número; os preços dos itens, como texto ("1.231,40").
 Map<String, dynamic> dadosDoOrcamento({
   required String numero,
-  required String cliente,
+  required DataClient? cliente,
   required String atendente,
   required List<DataServicos> servicos,
   required List<DataProduto> produtos,
@@ -21,7 +21,10 @@ Map<String, dynamic> dadosDoOrcamento({
 }) {
   return {
     'numero': numero,
-    'cliente': cliente,
+    'cliente': cliente?.nomeClient ?? 'Consumidor Final',
+    // Sempre gravados: trocar o cliente apaga os dados do anterior.
+    'clienteCpfCnpj': cliente?.cpfCnpj ?? '',
+    'clienteEndereco': cliente?.endereco ?? '',
     'atendente': atendente,
     'servicos': [
       for (final s in servicos)
@@ -61,7 +64,13 @@ void carregarOrcamento(
   required DataProdutoProvider produtos,
   required TotalPrice total,
 }) {
-  cliente.addClient(DataClient(nomeClient: dados['cliente'] ?? ''));
+  cliente.addClient(
+    DataClient(
+      nomeClient: dados['cliente'] ?? '',
+      cpfCnpj: dados['clienteCpfCnpj'] ?? '',
+      endereco: dados['clienteEndereco'] ?? '',
+    ),
+  );
   servicos.clear();
   produtos.clear();
   total.clearValores();
