@@ -17,7 +17,7 @@ void main() {
     tester,
   ) async {
     await initializeDateFormatting();
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'nome': 'João'});
     tester.view.physicalSize = const Size(900, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -65,6 +65,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('  Atendente : João'), findsOneWidget);
 
     await tester.enterText(find.byType(TextField), '10');
     await tester.pump();

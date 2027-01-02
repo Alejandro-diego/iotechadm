@@ -100,7 +100,7 @@ class _ListClientesState extends State<ListClientes> {
                     onTap: () {
                       
                       context.read<DataClienteProvider>().addClient(
-                            DataClient(nomeClient: data['nomeCliente']),
+                            DataClient.doCadastro(data),
                           );
                       Navigator.of(context).pop();
                    },

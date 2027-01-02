@@ -11,6 +11,11 @@ void main() {
   Map<String, dynamic> orcamento(int linhas) => {
     'numero': '383428334',
     'cliente': 'Comércio de Equipamentos Eletrônicos São João Ltda',
+    'clienteCpfCnpj': '12.345.678/0001-95',
+    'clienteEndereco':
+        'Rua das Palmeiras, 1200 - Centro - Balneário Camboriú/SC - '
+        'CEP 88.330-000',
+    'atendente': 'João Conceição',
     'data': Timestamp.fromDate(DateTime(2027, 1, 4)),
     'servicos': [
       {

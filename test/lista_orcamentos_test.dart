@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:iotechadm/models/data_client.dart';
 import 'package:iotechadm/models/data_produto.dart';
 import 'package:iotechadm/models/data_servicos.dart';
 import 'package:iotechadm/models/orcamento.dart';
@@ -10,7 +12,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   final dados = dadosDoOrcamento(
     numero: '123',
-    cliente: 'Maria',
+    cliente: DataClient(nomeClient: 'Maria'),
     atendente: 'Sem Nome',
     servicos: [
       DataServicos(
@@ -64,5 +66,42 @@ void main() {
     expect(find.text('2 x Receiver'), findsOneWidget);
     expect(find.text('1 x Fita LED'), findsOneWidget);
     expect(find.text('Desconto (10%)'), findsOneWidget);
+  });
+
+  testWidgets('apagar pede confirmação e poupa o vendido', (tester) async {
+    tester.view.physicalSize = const Size(375, 760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final db = FakeFirebaseFirestore();
+    final orcamentos = db.collection('orcamentos');
+    final data = Timestamp.fromDate(DateTime(2027, 1, 4));
+    await orcamentos.doc('123').set({...dados, 'data': data});
+    await tester.pumpWidget(MaterialApp(home: ListaOrcamentos(db: db)));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Apagar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancelar'));
+    await tester.pumpAndSettle();
+    expect((await orcamentos.get()).docs, hasLength(1));
+
+    await tester.tap(find.byTooltip('Apagar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Apagar'));
+    await tester.pumpAndSettle();
+    expect((await orcamentos.get()).docs, isEmpty);
+    expect(find.text('Orçamento apagado.'), findsOneWidget);
+
+    await orcamentos.doc('123').set({
+      ...dados,
+      'data': data,
+      'vendidoEm': data,
+    });
+    await tester.pumpAndSettle();
+    final botao = tester.widget<IconButton>(
+      find.widgetWithIcon(IconButton, Icons.delete),
+    );
+    expect(botao.onPressed, isNull);
   });
 }

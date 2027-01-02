@@ -2,6 +2,7 @@
 import 'package:brasil_fields/brasil_fields.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:iotechadm/credenciais.dart';
 import 'package:iotechadm/models/data_client_provider.dart';
 import 'package:iotechadm/models/data_produto_provider.dart';
 import 'package:iotechadm/models/data_servicos_provider.dart';
@@ -15,7 +16,6 @@ import 'package:iotechadm/utils.dart';
 import 'package:iotechadm/theme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class OrdemPage extends StatefulWidget {
   const OrdemPage({super.key, required this.numeroOrdem, this.dataOriginal});
@@ -341,9 +341,7 @@ class _OrdemPageState extends State<OrdemPage> {
 
     final dados = dadosDoOrcamento(
       numero: widget.numeroOrdem,
-      cliente:
-          context.read<DataClienteProvider>().dataClientProvider?.nomeClient ??
-          'Consumidor Final',
+      cliente: context.read<DataClienteProvider>().dataClientProvider,
       atendente: _name,
       servicos: servicos,
       produtos: produtos,
@@ -373,9 +371,8 @@ class _OrdemPageState extends State<OrdemPage> {
   }
 
   Future<void> _getNome() async {
-    SharedPreferences preference = await SharedPreferences.getInstance();
-    setState(() {
-      _name = preference.getString('nome') ?? 'Sem Nome';
-    });
+    final nome = await lerAtendente();
+    if (!mounted) return;
+    setState(() => _name = nome.isEmpty ? kSemAtendente : nome);
   }
 }

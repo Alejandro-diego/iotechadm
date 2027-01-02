@@ -2,6 +2,7 @@ import 'package:brasil_fields/brasil_fields.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/services.dart';
 import 'package:iotechadm/constants.dart';
+import 'package:iotechadm/credenciais.dart';
 import 'package:iotechadm/models/orcamento.dart';
 import 'package:iotechadm/utils.dart';
 import 'package:pdf/pdf.dart';
@@ -37,6 +38,9 @@ Future<Uint8List> pdfDoOrcamento(Map<String, dynamic> dados) async {
   final servicos = dados['servicos'] as List? ?? [];
   final produtos = dados['produtos'] as List? ?? [];
   final percentual = dados['percentualDesconto'] as num? ?? 0;
+  final cpfCnpj = '${dados['clienteCpfCnpj'] ?? ''}';
+  final endereco = '${dados['clienteEndereco'] ?? ''}';
+  final atendente = '${dados['atendente'] ?? ''}';
 
   final pdf = pw.Document(
     title: 'Orçamento ${dados['numero']}',
@@ -114,6 +118,23 @@ Future<Uint8List> pdfDoOrcamento(Map<String, dynamic> dados) async {
           '${dados['cliente']}',
           style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
         ),
+        if (cpfCnpj.isNotEmpty)
+          pw.Text(
+            // Com a pontuação, o CPF tem 14 caracteres e o CNPJ, 18.
+            '${cpfCnpj.length > 14 ? 'CNPJ' : 'CPF'}: $cpfCnpj',
+            style: const pw.TextStyle(fontSize: 9, color: _cinza),
+          ),
+        if (endereco.isNotEmpty)
+          pw.Text(
+            endereco,
+            style: const pw.TextStyle(fontSize: 9, color: _cinza),
+          ),
+        // Orçamentos antigos foram salvos sem o nome.
+        if (atendente.isNotEmpty && atendente != kSemAtendente) ...[
+          pw.SizedBox(height: 8),
+          pw.Text('Atendente', style: const pw.TextStyle(color: _cinza)),
+          pw.Text(atendente),
+        ],
         if (servicos.isNotEmpty) ..._tabela('Serviços', servicos),
         if (produtos.isNotEmpty) ..._tabela('Produtos', produtos),
         pw.SizedBox(height: 20),

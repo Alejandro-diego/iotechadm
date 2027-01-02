@@ -70,3 +70,20 @@ Future<String?> venderOrcamento(FirebaseFirestore db, String numero) async {
     return null;
   });
 }
+
+/// Apaga um orçamento que ainda não foi vendido.
+///
+/// Devolve `null` se deu certo ou a mensagem do motivo de não apagar.
+Future<String?> apagarOrcamento(FirebaseFirestore db, String numero) {
+  final ref = db.collection('orcamentos').doc(numero);
+  return db.runTransaction<String?>((transacao) async {
+    final atual = (await transacao.get(ref)).data();
+    if (atual == null) return 'Orçamento não encontrado.';
+    // Pode ter sido vendido em outro aparelho enquanto a lista estava aberta.
+    if (atual['vendidoEm'] != null) {
+      return 'Este orçamento já foi vendido e não pode ser apagado.';
+    }
+    transacao.delete(ref);
+    return null;
+  });
+}
